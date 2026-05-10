@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oftalmologia Karticky</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap');
+:root{
+  --bg:#0f1117;--s1:#1a1d27;--s2:#21263a;--br:#2e3347;
+  --ac:#4f8ef7;--ac2:#7c5cfc;--gn:#22c55e;--rd:#ef4444;
+  --tx:#e8eaf0;--mu:#8b92a8;
+  --cbg:rgba(34,197,94,.12);--wbg:rgba(239,68,68,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;display:flex;flex-direction:column;}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;}
+.lbox{background:var(--s1);border:1px solid var(--br);border-radius:20px;padding:32px 24px;width:100%;max-width:340px;text-align:center;}
+.lbox .ico{font-size:2rem;margin-bottom:8px;}
+.lbox h2{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:4px;}
+.lbox h2 span{color:var(--ac);}
+.lbox p{color:var(--mu);font-size:.85rem;margin-bottom:16px;line-height:1.5;}
+.pill-row{display:flex;gap:8px;justify-content:center;margin-bottom:14px;}
+.pill-row button{padding:10px 20px;border-radius:30px;border:1.5px solid var(--br);background:var(--s2);color:var(--tx);font-size:.92rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.pill-row button.sel{border-color:var(--ac);background:rgba(79,142,247,.18);color:var(--ac);}
+input[type=password]{width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--br);background:var(--s2);color:var(--tx);font-size:1rem;text-align:center;outline:none;font-family:'DM Sans',sans-serif;display:block;margin-bottom:10px;}
+input[type=password]:focus{border-color:var(--ac);}
+input[type=text]{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--br);background:var(--s2);color:var(--tx);font-size:.9rem;outline:none;font-family:'DM Sans',sans-serif;display:block;}
+input[type=text]:focus{border-color:var(--ac);}
+.big-btn{width:100%;padding:12px;background:var(--ac);border:none;border-radius:10px;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:block;}
+.lerr{color:var(--rd);font-size:.82rem;margin-top:8px;min-height:16px;}
+
+/* APP */
+#app{display:none;flex-direction:column;flex:1;}
+
+/* HEADER */
+.hdr{padding:11px 16px;border-bottom:1px solid var(--br);background:var(--s1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex-shrink:0;}
+.hdr h1{font-family:'DM Serif Display',serif;font-size:1.2rem;}
+.hdr h1 span{color:var(--ac);}
+.hdr-l{display:flex;align-items:center;gap:9px;}
+.uchip{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 5px;background:var(--s2);border:1px solid var(--br);border-radius:20px;font-size:.78rem;color:var(--mu);cursor:pointer;font-family:'DM Sans',sans-serif;}
+.uav{width:20px;height:20px;background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff;}
+.stats{display:flex;gap:11px;flex-wrap:wrap;}
+.stat{display:flex;align-items:center;gap:4px;font-size:.77rem;font-weight:500;}
+.dot{width:6px;height:6px;border-radius:50%;}
+.dot.b{background:var(--ac);}
+.dot.g{background:var(--gn);}
+.dot.r{background:var(--rd);}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--br);background:var(--s1);flex-shrink:0;}
+.tabs button{flex:1;padding:9px 4px;font-size:.79rem;font-weight:600;color:var(--mu);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;font-family:'DM Sans',sans-serif;}
+.tabs button.on{color:var(--ac);border-bottom-color:var(--ac);}
+
+/* TOOLBAR */
+.tbar{padding:8px 14px;border-bottom:1px solid var(--br);background:var(--s1);display:flex;gap:5px;flex-wrap:wrap;align-items:center;flex-shrink:0;}
+.lbl{font-size:.69rem;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+.btn{padding:5px 11px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tx);cursor:pointer;font-size:.77rem;font-weight:500;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+.btn.on{background:var(--ac);border-color:var(--ac);color:#fff;}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--mu);}
+.btn.red{border-color:rgba(239,68,68,.4);color:var(--rd);}
+.vl{width:1px;height:20px;background:var(--br);flex-shrink:0;}
+.wbdg{display:inline-flex;align-items:center;padding:0 6px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:20px;font-size:.67rem;color:var(--rd);font-weight:600;margin-left:3px;}
+select{padding:5px 8px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tx);font-size:.77rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+/* SEARCH BAR */
+.sbar{padding:8px 14px;border-bottom:1px solid var(--br);background:var(--s1);display:none;gap:8px;align-items:center;flex-shrink:0;}
+.sbar.vis{display:flex;}
+.sbar input{flex:1;}
+
+/* PROGRESS */
+.prog{height:3px;background:var(--br);flex-shrink:0;}
+.progf{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s;}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 14px;gap:14px;}
+.cw{width:100%;max-width:680px;}
+.card{background:var(--s1);border:1px solid var(--br);border-radius:16px;padding:22px;width:100%;}
+.cmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;}
+.cnum{font-size:.71rem;color:var(--mu);font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+.ccat{font-size:.69rem;color:var(--ac2);font-weight:600;background:rgba(124,92,252,.12);padding:2px 9px;border-radius:20px;}
+.cq{font-family:'DM Serif Display',serif;font-size:1.12rem;line-height:1.5;margin-bottom:18px;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opts button{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:10px;border:1.5px solid var(--br);background:var(--s2);cursor:pointer;text-align:left;font-size:.87rem;color:var(--tx);line-height:1.4;width:100%;font-family:'DM Sans',sans-serif;}
+.opts button:not(.rev):hover{border-color:var(--ac);background:rgba(79,142,247,.07);}
+.olbl{font-weight:700;color:var(--mu);flex-shrink:0;font-size:.79rem;margin-top:1px;min-width:15px;}
+.opts button.cor{border-color:var(--gn);background:var(--cbg);}
+.opts button.cor .olbl{color:var(--gn);}
+.opts button.wrg{border-color:var(--rd);background:var(--wbg);}
+.opts button.wrg .olbl{color:var(--rd);}
+.opts button.dim{opacity:.35;}
+.opts button.rev{cursor:default;}
+.rbadge{margin-top:12px;padding:9px 13px;border-radius:9px;font-size:.84rem;font-weight:600;display:flex;align-items:flex-start;gap:6px;line-height:1.45;}
+.rbadge.ok{background:var(--cbg);color:var(--gn);border:1px solid rgba(34,197,94,.25);}
+.rbadge.nok{background:var(--wbg);color:var(--rd);border:1px solid rgba(239,68,68,.25);}
+.nav{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;}
+
+/* LIST VIEW */
+.listview{flex:1;overflow-y:auto;padding:14px;}
+.list-item{background:var(--s1);border:1px solid var(--br);border-radius:12px;padding:14px 16px;margin-bottom:10px;max-width:780px;margin-left:auto;margin-right:auto;width:100%;}
+.list-q{font-family:'DM Serif Display',serif;font-size:1rem;margin-bottom:10px;line-height:1.45;}
+.list-opts{display:flex;flex-direction:column;gap:5px;}
+.list-opt{font-size:.84rem;padding:6px 10px;border-radius:8px;color:var(--tx);display:flex;gap:8px;}
+.list-opt.cor{background:var(--cbg);color:var(--gn);}
+.list-opt .olbl{font-weight:700;flex-shrink:0;}
+.list-meta{display:flex;gap:8px;margin-bottom:8px;align-items:center;}
+.list-num{font-size:.69rem;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.04em;}
+.list-cat{font-size:.68rem;color:var(--ac2);background:rgba(124,92,252,.12);padding:1px 8px;border-radius:20px;font-weight:600;}
+.empty{text-align:center;padding:48px 20px;color:var(--mu);}
+.empty h3{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--tx);margin-bottom:6px;}
+
+/* SUMMARY */
+.sumbox{text-align:center;padding:28px 14px;max-width:460px;margin:0 auto;width:100%;}
+.sumbox h2{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:5px;}
+.sstats{display:flex;gap:11px;justify-content:center;margin:16px 0;flex-wrap:wrap;}
+.ss{padding:13px 18px;border-radius:12px;border:1px solid var(--br);background:var(--s1);}
+.ss .v{font-family:'DM Serif Display',serif;font-size:2rem;display:block;line-height:1;margin-bottom:3px;}
+.ss .l{font-size:.73rem;color:var(--mu);font-weight:500;}
+.ss.g{border-color:rgba(34,197,94,.3);}.ss.g .v{color:var(--gn);}
+.ss.r{border-color:rgba(239,68,68,.3);}.ss.r .v{color:var(--rd);}
+.wlist{text-align:left;max-height:170px;overflow-y:auto;border:1px solid var(--br);border-radius:9px;padding:9px;font-size:.78rem;color:var(--mu);line-height:1.7;background:var(--s1);margin-top:10px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--s1);border:1px solid var(--br);border-radius:8px;padding:7px 13px;font-size:.74rem;color:var(--mu);opacity:0;transition:opacity .3s;pointer-events:none;z-index:9999;}
+.toast.show{opacity:1;}
+
+@media(max-width:500px){
+  .hdr{padding:9px 12px;}
+  .tbar{padding:7px 10px;}
+  .card{padding:16px;}
+  .cq{font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="lbox">
+    <div class="ico">👁️</div>
+    <h2>Oftalmo<span>lógia</span></h2>
+    <p>Vyber meno a zadaj heslo.<br>Tvoje výsledky zostanú len u teba.</p>
+    <div class="pill-row" id="pillRow">
+      <button id="pNina">Nina</button>
+      <button id="pVika">Vika</button>
+      <button id="pVanes">Vanes</button>
+    </div>
+    <input type="password" id="pinInput" placeholder="heslo" autocomplete="current-password">
+    <button class="big-btn" id="loginBtn">Vstúpiť →</button>
+    <div class="lerr" id="lErr"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <!-- header -->
+  <div class="hdr">
+    <div class="hdr-l">
+      <h1>Oftalmo<span>lógia</span></h1>
+      <button class="uchip" id="logoutBtn">
+        <div class="uav" id="uav"></div>
+        <span id="uname"></span>
+      </button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="dot b"></div><span id="sTot">0/0</span></div>
+      <div class="stat"><div class="dot g"></div><span id="sOk">0 spr.</span></div>
+      <div class="stat"><div class="dot r"></div><span id="sWr">0 zlých</span></div>
+    </div>
+  </div>
+
+  <!-- tabs -->
+  <div class="tabs">
+    <button id="tabCards" class="on">🃏 Kartičky</button>
+    <button id="tabSearch">🔍 Hľadať</button>
+    <button id="tabList">📄 Zoznam</button>
+  </div>
+
+  <!-- toolbar (shown for cards tab) -->
+  <div class="tbar" id="toolbar">
+    <span class="lbl">Poradie:</span>
+    <button class="btn on" id="bSeq">Postupne</button>
+    <button class="btn" id="bShu">Náhodne</button>
+    <div class="vl"></div>
+    <span class="lbl">Mód:</span>
+    <button class="btn on" id="bAll">Všetky</button>
+    <button class="btn" id="bWrg">Len zlé<span id="wbdg" class="wbdg" style="display:none">0</span></button>
+    <button class="btn" id="bMix">Primiešať zlé</button>
+    <div class="vl"></div>
+    <button class="btn ghost" id="bReset">↺ Reset</button>
+    <button class="btn ghost" id="bSum">📊 Výsledky</button>
+    <div style="margin-left:auto">
+      <select id="catSel"><option value="all">Všetky kategórie</option></select>
+    </div>
+  </div>
+
+  <!-- search bar -->
+  <div class="sbar" id="searchBar">
+    <input type="text" id="searchInput" placeholder="Hľadaj otázku alebo číslo... (napr. 42 alebo šošovka)">
+  </div>
+
+  <!-- progress -->
+  <div class="prog" id="progBar"><div class="progf" id="progf" style="width:0%"></div></div>
+
+  <!-- content area -->
+  <div class="main" id="cardView">
+    <div class="cw">
+      <div class="card" id="card"></div>
+    </div>
+    <div class="nav" id="nav"></div>
+  </div>
+
+  <div id="listView" style="display:none;flex:1;overflow-y:auto;padding:14px;">
+    <div id="listInner"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">💾 Uložené</div>
+
+<script>
+
+var RAW_QUESTIONS = [
+  // === NEUROOFTALMOLÓGIA ===
+  {id:1,cat:"Neurooftalmológia",q:"Šošovka sa vyvíja z",opts:["neurálneho ektodermu","povrchového ektodermu","mezodermu","všetky vyššie uvedené možnosti (a+b+c)"],correct:1},
+  {id:2,cat:"Neurooftalmológia",q:"Sietnica sa vyvíja z",opts:["povrchového ektodermu","mezodermu","optického vačku","embryonálnej štrbiny"],correct:2},
+  {id:3,cat:"Neurooftalmológia",q:"Avaskulárna štruktúra oka je",opts:["choroidea","šošovka","spojovka","ciliárne teleso"],correct:1},
+  {id:4,cat:"Neurooftalmológia",q:"Komorový mok sa tvorí v",opts:["uhle prednej očnej komory","choroidei","ciliárnom telese","dúhovke"],correct:2},
+  {id:5,cat:"Neurooftalmológia",q:"\"Slepá škvrna\" pri perimetrickom vyšetrení označuje oblasť",opts:["macula lutea","terč zrakového nervu","fovea","tyčinky a čapíky na periférii sietnice"],correct:1},
+  {id:6,cat:"Neurooftalmológia",q:"Horný šikmý sval je inervovaný",opts:["zrakovým nervom","tretím hlavovým nervom","štvrtým hlavovým nervom","šiestym hlavovým nervom"],correct:2},
+  {id:7,cat:"Neurooftalmológia",q:"Vonkajší priamy sval je inervovaný",opts:["zrakovým nervom","tretím hlavovým nervom","štvrtým hlavovým nervom","šiestym hlavovým nervom"],correct:3},
+  {id:8,cat:"Neurooftalmológia",q:"Senzorické nervové zásobenie oka a pomocných orgánov je",opts:["zrakovým nervom","tretím hlavovým nervom","piatym hlavovým nervom","siedmym hlavovým nervom"],correct:2},
+  {id:9,cat:"Neurooftalmológia",q:"Zrakový nerv obsahuje",opts:["pia mater, dura mater, arachnoidea","axóny gangliových buniek sietnice","cievny zväzok (a. et. v. centralis retinae)","Všetky vyššie uvedené možnosti (a+b+c)"],correct:3},
+  {id:10,cat:"Neurooftalmológia",q:"Rozhranie rohovky a skléry je známe ako",opts:["uhol prednej komory","ciliárne teleso","zrenica (pupila)","limbus rohovky"],correct:3},
+  {id:11,cat:"Neurooftalmológia",q:"Tarzálna platnička sa nachádza v",opts:["obočí","mihalnici","slznom aparáte","spojovke"],correct:1},
+  {id:12,cat:"Neurooftalmológia",q:"Lamina cribrosa sa nachádza v",opts:["cievovke","ciliárnom telese","sklére","sietnici"],correct:2},
+  {id:13,cat:"Neurooftalmológia",q:"Závesný aparát je medzi šošovkou a",opts:["dúhovkou","ciliárnym telesom","cievovkou","limbom"],correct:1},
+  {id:14,cat:"Neurooftalmológia",q:"Obrna III. hlavového nervu zahŕňa všetko okrem",opts:["ochabnutia tváre","divergentného škúlenia","rozšírenej nehybnej zrenice","absenciu akomodácie"],correct:0},
+  {id:15,cat:"Neurooftalmológia",q:"Normálne trichromatické farebné videnie sa skladá z nasledujúcich farieb",opts:["červená, modrá, žltá","červená, modrá, zelená","červená, modrá, biela","červená, zelená, žltá"],correct:1},
+  {id:16,cat:"Neurooftalmológia",q:"Intraorbitálna dĺžka zrakového nervu je",opts:["1mm","5 mm","10 mm","25 mm"],correct:3},
+  {id:17,cat:"Neurooftalmológia",q:"Celková dĺžka zrakového nervu je",opts:["2,5 cm","3 cm","4,5 cm","5 cm"],correct:3},
+  {id:18,cat:"Neurooftalmológia",q:"Lézie optického traktu spôsobujú",opts:["homonymnú hemianopsiu","bitemportálnu hemianopsiu","binazálnu hemianopsiu","ipsilaterálnu slepotu"],correct:0},
+  {id:19,cat:"Neurooftalmológia",q:"Skotopické videnie zabezpečujú",opts:["čapíky","tyčinky","oboje","žiadne"],correct:1},
+  {id:20,cat:"Neurooftalmológia",q:"Fotopické videnie zabezpečujú",opts:["čapíky","tyčinky","oboje","žiadne"],correct:0},
+  {id:21,cat:"Neurooftalmológia",q:"Kôrové centrum zraku sa nachádza v",opts:["parietálnom laloku","frontálnom laloku","strednom mozgu","okcipitálnom laloku"],correct:3},
+  {id:22,cat:"Neurooftalmológia",q:"Zrakový nerv siaha až do",opts:["optickej chiazmy","optického traktu","corpus geniculatum laterale","optickej radiácie"],correct:0},
+  {id:23,cat:"Neurooftalmológia",q:"Viditeľné spektrum má rozsah",opts:["100-300 nm","300-650 nm","400-700 nm","720-920 nm"],correct:2},
+  {id:24,cat:"Neurooftalmológia",q:"Vortikózne vény odtekajú z",opts:["dúhovky a ciliárneho telesa","skléry","uveálneho traktu","sietnice"],correct:2},
+  {id:25,cat:"Neurooftalmológia",q:"Najvyššia zraková ostrosť je v",opts:["macula lutea","fovea centralis","terč zrakového nervu","ora serrata"],correct:1},
+  {id:26,cat:"Neurooftalmológia",q:"Prvým neurónom zrakovej dráhy sú",opts:["tyčinky a čapíky","bipolárne bunky","horizontálne bunky","gangliové bunky"],correct:0},
+  {id:27,cat:"Neurooftalmológia",q:"Druhým neurónom zrakovej dráhy sú",opts:["tyčinky a čapíky","bipolárne bunky","horizontálne bunky","gangliové bunky"],correct:1},
+  {id:28,cat:"Neurooftalmológia",q:"Tretím neurónom zrakovej dráhy sú",opts:["tyčinky a čapíky","bipolárne bunky","horizontálne bunky","gangliové bunky"],correct:3},
+  {id:29,cat:"Neurooftalmológia",q:"Bitemporálna hemianopsia je pri",opts:["ischémii čelových lalokov","nádoroch hypofýzy","hemangióme mozočku","retinoblastóme"],correct:1},
+  {id:30,cat:"Neurooftalmológia",q:"Anizokória je",opts:["nerovnaký priemer zreničiek","zneokrúhlenie zreničiek","nesúmerná poloha zreničiek","zneokrúhlenie a nesúmerná poloha zreničiek"],correct:0},
+  {id:31,cat:"Neurooftalmológia",q:"Zrenica pri otrave opiátmi je",opts:["široká, nereagujúca","špendlíková","stredne široká, nereagujúca","má fyziologickú reakciu na svetlo"],correct:1},
+  {id:32,cat:"Neurooftalmológia",q:"Zraková dráha je",opts:["3 neurónová","4 neurónová","5 neurónová","6 neurónová"],correct:1},
+  {id:33,cat:"Neurooftalmológia",q:"Primárne - podkôrové zrakové centrum je",opts:["v ponte","area 17","chiazma opticum","corpus geniculatum laterale"],correct:3},
+  {id:34,cat:"Neurooftalmológia",q:"M. sphincter pupilae je inervovaný",opts:["motoricky","senzitívne","sympatikom","parasympatikom"],correct:3},
+  {id:35,cat:"Neurooftalmológia",q:"M. dilatator pupilae je inervovaný",opts:["motoricky","senzitívne","sympatikom","parasympatikom"],correct:2},
+  {id:36,cat:"Neurooftalmológia",q:"Hornerov syndróm je",opts:["paralýza n. supraorbitalis","paralýza n. facialis","paralýza krčného sympatika","paralýza n.occulomotorius"],correct:2},
+  {id:37,cat:"Neurooftalmológia",q:"Radiatio optica je",opts:["4 úsek (neurón) zrakovej dráhy","označovaný aj ako genikulo – kortikálna dráha","vychádza z primárneho (podkôrového) centra","všetko vyššie uvedené (a+b+c)"],correct:3},
+  {id:38,cat:"Neurooftalmológia",q:"Mediátorom prenosu na nervovo-svalovej platničke sympatiku je",opts:["acetylcholín","noradrenalín","carbachol","pilokarpín"],correct:1},
+  {id:39,cat:"Neurooftalmológia",q:"Mediátorom prenosu na nervovo-svalovej platničke parasympatiku je",opts:["acetylcholín","noradrenalín","carbachol","pilokarpín"],correct:0},
+  {id:40,cat:"Neurooftalmológia",q:"Nervovým vláknam v zrakovom nerve chýba",opts:["myelínová pošva","Schwannová pošva","myelínová a aj Schwanová pošva","majú myelínovú a aj Schwannovú pošvu"],correct:1},
+  // === VYŠETRENIA ===
+  {id:41,cat:"Vyšetrenia",q:"Pri zápaloch spojovky je prekrvenie (hyperémia)",opts:["povrchové","hĺbkové","zmiešané (povrchová + hĺbková)","nie je"],correct:0},
+  {id:42,cat:"Vyšetrenia",q:"Pri zápaloch dúhovky je prekrvenie (hyperémia)",opts:["povrchové","hĺbkové","zmiešané (povrchová + hĺbková)","nie je"],correct:1},
+  {id:43,cat:"Vyšetrenia",q:"Pri plazivom vrede rohovky je prekrvenie (hyperémia)",opts:["povrchové","hĺbkové","zmiešané (povrchová + hĺbková)","nie je"],correct:2},
+  {id:44,cat:"Vyšetrenia",q:"Hrúbka rohovky sa meria",opts:["keratometrom","Schiotzovým tonometrom","pachymetrom","Placidovým keratoskopom"],correct:2},
+  {id:45,cat:"Vyšetrenia",q:"Keratometria sa používa pri meraní",opts:["dĺžky očnej gule","zakrivenia rohovky","hrúbky slzného filmu","hrúbky rohovky"],correct:1},
+  {id:46,cat:"Vyšetrenia",q:"Rohovková citlivosť je znížená pri",opts:["rohovkovom vrede s hypopyonom","flyktenulóznej keratitíde","dentritickej keratitíde","arcus cornae senilis"],correct:2},
+  {id:47,cat:"Vyšetrenia",q:"Zafarbenie rohovky sa vykonáva nasledujúcim farbivom",opts:["jód","fluoresceín","kyselina karbolová","dusičnan strieborný"],correct:1},
+  {id:48,cat:"Vyšetrenia",q:"Medzi stavy so zníženou rohovkovou citlivosťou nepatrí",opts:["akútny glaukóm","absolútny glaukóm","dendritický vred","senilná matúrna katarakta"],correct:3},
+  {id:49,cat:"Vyšetrenia",q:"Predná komora je plytká pri",opts:["kongenitálnom glaukóme","glaukóme s otvoreným rohovko-dúhovkovým uhlom","glaukóme s uzavretým rohovko-dúhovkovým uhlom","afakii"],correct:2},
+  {id:50,cat:"Vyšetrenia",q:"Predná komora je hlboká pri",opts:["kongenitálnom glaukóme","glaukóme s otvoreným rohovko-dúhovkovým uhlom","glaukóme s uzavretým rohovko-dúhovkovým uhlom","afakii"],correct:1},
+  {id:51,cat:"Vyšetrenia",q:"Predná komora je nepravidelne hlboká pri",opts:["kongenitálnom glaukóme","myopii","subluxácii šošovky","afakii"],correct:2},
+  {id:52,cat:"Vyšetrenia",q:"Iridodonézu dúhovky vidíme pri",opts:["chronickej iridocyklitíde","glaukóme s uzavretým uhlom","afakii","hypermetropii"],correct:2},
+  {id:53,cat:"Vyšetrenia",q:"Zrenica je bodovitá (špendlíkovitá) pri",opts:["atrofii zrakového nervu","absolútnom glaukóme","pri podaní atropínu","iritíde"],correct:3},
+  {id:54,cat:"Vyšetrenia",q:"Biely pupilárny reflex vidíme pri",opts:["retinoblastóme","vrodenej katarakte","kompletnom odlúpení sietnice","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:55,cat:"Vyšetrenia",q:"Pri strese sa zrenica (pupila)",opts:["rozšíri","zúži","zostáva nezmenená","najskôr sa rozšíri potom sa zúži"],correct:0},
+  {id:56,cat:"Vyšetrenia",q:"Pri afakii je absencia týchto Purkyňových obrázkov",opts:["z rohovky","z rohovky a šošovky","z jadra šošovky","z prednej i zadnej plochy šošovky"],correct:3},
+  {id:57,cat:"Vyšetrenia",q:"Normálny vnútroočný tlak je meraný impresnou tonometriou (Schiotz)",opts:["10-15 mm Hg","10-20 mm Hg","25-30 mm Hg","menej ako 10 mm Hg"],correct:1},
+  {id:58,cat:"Vyšetrenia",q:"Najpresnejšie metóda merania vnútroočného tlaku je",opts:["digitálna","aplanačná","impresná","gonioskopia"],correct:1},
+  {id:59,cat:"Vyšetrenia",q:"Videnie na blízko sa vyšetruje vo vzdialenosti",opts:["10 cm","25 cm","35 cm","50 cm"],correct:2},
+  {id:60,cat:"Vyšetrenia",q:"Videnie do diaľky Snellenovým optotypom vyšetrujeme vo vzdialenosti",opts:["1 m","2 m","3 m","6 m"],correct:3},
+  {id:61,cat:"Vyšetrenia",q:"Normálne zorné pole nazálne je do",opts:["40°","50°","60°","70°"],correct:2},
+  {id:62,cat:"Vyšetrenia",q:"Zorné pole sa vyšetruje",opts:["Madoxovým krížom","Snellenovými optotypmi","perimetrom","nepriamym oftalmoskopom"],correct:2},
+  {id:63,cat:"Vyšetrenia",q:"Centrálne zorné pole je limitované do",opts:["20°","30°","40°","50°"],correct:0},
+  {id:64,cat:"Vyšetrenia",q:"Pri nepriamej oftalmoskopii je obraz",opts:["neskutočný, zväčšený, prevrátený","skutočný, zväčšený, priamy","neskutočný, zväčšený, priamy","skutočný, zväčšený, prevrátený"],correct:3},
+  {id:65,cat:"Vyšetrenia",q:"Pri priamej oftalmoskopii je obraz",opts:["neskutočný, zväčšený, prevrátený","skutočný, zväčšený, priamy","neskutočný, zväčšený, priamy","skutočný, zväčšený, prevrátený"],correct:2},
+  {id:66,cat:"Vyšetrenia",q:"Periféria sietnice je najlepšie vizualizovaná",opts:["priamou oftalmoskopiou","nepriamou oftalmoskopiou","retinoskopiou","USG (echo)vyšetrením"],correct:1},
+  {id:67,cat:"Vyšetrenia",q:"\"A\" vlna v ERG zodpovedá aktivite",opts:["tyčiniek","pigmentového epitelu sietnice","vnútornej vrstve sietnice","vrstve nervových vlákien sietnice"],correct:0},
+  {id:68,cat:"Vyšetrenia",q:"Kampimetria sa používa na vyšetrenie",opts:["škúlenia","uhlu odchýlky","obrazu sietnice","centrálnej časti zorného poľa"],correct:3},
+  {id:69,cat:"Vyšetrenia",q:"Uhol prednej komory (dúhovko-rohovkový) sa vyšetruje",opts:["nepriamym oftalmoskopom","gonioskopiou","retinoskopiou","amblyoskopiou"],correct:1},
+  {id:70,cat:"Vyšetrenia",q:"Obraz pri priamej oftalmoskopii u emetropov je zväčšený",opts:["4 x","10 x","16 x","20 x"],correct:2},
+  {id:71,cat:"Vyšetrenia",q:"Obraz pri nepriamej oftalmoskopii u emetropov je zväčšený",opts:["4 x","10 x","16 x","20 x"],correct:0},
+  {id:72,cat:"Vyšetrenia",q:"Amslerová mriežka sa používa pri",opts:["vyšetrení ostrosti zraku","vyšetrení zorného poľa","ako samokontrola zmien v makule","pri teste na amblyopiu"],correct:2},
+  {id:73,cat:"Vyšetrenia",q:"Štandardná vzdialenosť Snellenovho optotypu je",opts:["2 – 3 m","4 – 5 m","5 – 6 m","6 – 7 m"],correct:2},
+  {id:74,cat:"Vyšetrenia",q:"Minimum separabile je zorný uhol o veľkosti",opts:["1´","5´","1º","5º"],correct:0},
+  {id:75,cat:"Vyšetrenia",q:"Detaily písmen (čísel, znakov) na Snellenovom optotype sú pod zorným uhlom",opts:["1´","5´","1º","5º"],correct:0},
+  {id:76,cat:"Vyšetrenia",q:"Celé písmená (čísla, znaky) na Snellenovom optotype sú násobkom zorného uhla",opts:["3 x","4 x","5 x","6 x"],correct:2},
+  {id:77,cat:"Vyšetrenia",q:"Ak pacient prečíta na Snellenovom optotype 6/12 znamená to, že jeho ostrosť zraku je",opts:["100 %","75 %","50 %","25 %"],correct:2},
+  {id:78,cat:"Vyšetrenia",q:"Hodnota 0,5 znamená, že pacient má ostrosť zraku prepočítanú na Snellenov zlomok",opts:["6/6","6/9","6/12","6/18"],correct:2},
+  {id:79,cat:"Vyšetrenia",q:"Červený reflex očného pozadia je odraz svetla od",opts:["šošovky","sklovca","sietnice","uvey"],correct:2},
+  {id:80,cat:"Vyšetrenia",q:"Minimum separabile je",opts:["uhol, kde oko už nerozozná 2 body ako 2","uhol, pod ktorým oko je schopné ešte rozoznať 2 body ako 2","uhol väčší ako 1´","uhol väčší ako 5´"],correct:0},
+  {id:81,cat:"Vyšetrenia",q:"Oftalmologické zrkadlo používame pri",opts:["presvietení oka s vyvolaním červeného reflexu","zistení refrakcie a refrakčných chýb (skiaskopia)","vyšetrení očného pozadia (oftlmoskopia)","všetko vyššie uvedené (a+b+c)"],correct:3},
+  {id:82,cat:"Vyšetrenia",q:"Placidovým keratoskopom odhalíme",opts:["nepravidelnosti zakrivenia povrchu rohovky","nukleárnu kataraktu","výpady v zornom poli","nepravidelnosti zakrivenia šošovky"],correct:0},
+  {id:83,cat:"Vyšetrenia",q:"Perimetrom vyšetríme",opts:["centrálnu ostrosť zraku","periférne videnie","farbocit","stereoskopické videnie"],correct:1},
+  {id:84,cat:"Vyšetrenia",q:"Medzi elektrofyziologické vyšetrenia nepatrí",opts:["elektrookulografia","elektroretinografia","zrakové evokované potenciály","fluoroangiografia"],correct:3},
+  // === REFRAKČNÉ CHYBY ===
+  {id:85,cat:"Refrakčné chyby",q:"Okuliarová korekcia afakie na čítanie je v priemere",opts:["+4 D","+10 D","+14 D","+20 D"],correct:1},
+  {id:86,cat:"Refrakčné chyby",q:"Rozmazané videnie na blízko sa vyskytuje pri",opts:["hypermetropii","presbyopii","obe vyššie uvedené (a+b)","žiadna z vyššie uvedených možností"],correct:2},
+  {id:87,cat:"Refrakčné chyby",q:"Medzi stavy pri afakii nepatrí",opts:["strata akomodácie","hyperopia – ďalekozrakosť","zväčšený obraz na sietnici","myopia – krátkozrakosť"],correct:3},
+  {id:88,cat:"Refrakčné chyby",q:"Jednostranná afakia môže byť liečená",opts:["kontaktnými šošovkami","implantáciou vnútroočných šošoviek","obe vyššie uvedené (a+b)","žiadne možnosti"],correct:2},
+  {id:89,cat:"Refrakčné chyby",q:"Štandardná sila umelej zadnokomorovej vnútroočnej šošovky je",opts:["+20 D","+10 D","+5 D","+30 D"],correct:0},
+  {id:90,cat:"Refrakčné chyby",q:"Cylindrické šošovky sú predpisované pri",opts:["presbyopii","astigmatizme","krátkozrakosti","škúlení"],correct:1},
+  {id:91,cat:"Refrakčné chyby",q:"Okuliarová korekcia afakie do diaľky je v priemere",opts:["+4 D","+10 D","+14 D","+20 D"],correct:1},
+  {id:92,cat:"Refrakčné chyby",q:"Astigmatizmus je druh",opts:["axiálnej ametropie","indexovej ametropie","refrakčnej ametropie (z poruchy zakrivenia)","sférickej aberácie"],correct:2},
+  {id:93,cat:"Refrakčné chyby",q:"Hypermetropia spôsobuje",opts:["divergentné škúlenie","konvergentné škúlenie","svetloplachosť","žiadna z vyššie uvedených možností"],correct:1},
+  {id:94,cat:"Refrakčné chyby",q:"Pri retinoskopii používajúcej ploché zrkadlo pri pohybe zrkadla doprava sa tieň pupile pohybuje doľava pri",opts:["hypermetropii","myopii nad - 1 D","emetropii","myopii pod - 1 D"],correct:1},
+  {id:95,cat:"Refrakčné chyby",q:"Optický stav oka, kedy je refrakcia na oboch očiach odlišná sa nazýva",opts:["zmiešaný astigmatizmus","nepravidelný astigmatizmus","anizometropia","latentná hypermetropia"],correct:2},
+  {id:96,cat:"Refrakčné chyby",q:"Pri použití ktorých nasledujúcich mydriatík je detekovaná latentná hypermetropia",opts:["adrenalín","phenylefrín","cyclopentolát","atropín"],correct:3},
+  {id:97,cat:"Refrakčné chyby",q:"Lúče paralelne dopadajúce do oka majú fokus za fotosenzitívnou vrstvou sietnice pri",opts:["afakii","hypermetropii","obe vyššie uvedené možnosti (a+b)","myopii"],correct:2},
+  {id:98,cat:"Refrakčné chyby",q:"Komplikáciou pri myopii nie je",opts:["degenerácia sklovca","odlúčenie sietnice","šedý zákal","glaukóm s uzavretým dúhovkovo-rohovkovým uhlom"],correct:3},
+  {id:99,cat:"Refrakčné chyby",q:"Nejasné videnie do diaľky je pri",opts:["presbyopii","myopii","hypermetropii","žiadna z vyššie uvedených možností"],correct:1},
+  {id:100,cat:"Refrakčné chyby",q:"Na korekciu pravidelného astigmatizmu v okuliaroch používame",opts:["bikonvexné šošovky","bikonkávne šošovky","cylindrické šošovky","žiadna z vyššie uvedených možností"],correct:2},
+  {id:101,cat:"Refrakčné chyby",q:"Pseudopapillitída je pri",opts:["hypermetropii","krátkozrakosti","presbyopii","nádoroch v zadnej jame lebečnej"],correct:0},
+  {id:102,cat:"Refrakčné chyby",q:"Kontaktné šošovky nepoužívame pri liečbe",opts:["keratokonuse","refrakčnej anizometropii","myopii","konjunktivitis sicca"],correct:3},
+  {id:103,cat:"Refrakčné chyby",q:"Hranoly sa používajú v oftalmológii na meranie a liečbu",opts:["heteroforie","heterotropie","obe vyššie uvedené (a+b)","žiadna z možností"],correct:2},
+  {id:104,cat:"Refrakčné chyby",q:"Tvrdé kontaktné šošovky sú vyrobené z",opts:["HEMA","PMMA","PVP","PVC"],correct:1},
+  {id:105,cat:"Refrakčné chyby",q:"Bikonvexné šošovky sa nepoužívajú pri",opts:["afakii","presbyopii","astigmatizme","hypermetropii"],correct:2},
+  {id:106,cat:"Refrakčné chyby",q:"Pri zloženom hypermetropickom astigmatizme",opts:["oba fokusy sú pred sietnicou","oba fokusy sú za sietnicou","jeden fokus je pred sietnicou a jeden za sietnicou","oba fokusy sú na sietnici"],correct:1},
+  {id:107,cat:"Refrakčné chyby",q:"Stanovenie refrakcie sa nevykonáva",opts:["retinoskopom","refraktometrom","keratometrom","perimetrom"],correct:3},
+  {id:108,cat:"Refrakčné chyby",q:"Retinoskopia sa vykonáva v tmavej miestnosti vo vzdialenosti",opts:["1 m","2 m","3 m","6 m"],correct:0},
+  {id:109,cat:"Refrakčné chyby",q:"Liek prvej voľby pre dilatáciu pupily u detí je",opts:["atropín","homatropin","skopolamín","cyclopentolát"],correct:0},
+  {id:110,cat:"Refrakčné chyby",q:"Ktoré z nasledujúcich mydriatík za najkratší čas vyvolá mydriázu",opts:["tropicamid","homatropin","cyclopentolát","atropín"],correct:0},
+  {id:111,cat:"Refrakčné chyby",q:"Akomodácia (akomodačná šírka) je maximálna",opts:["v detstve","vdospelosti","v strednom veku","v starobe"],correct:0},
+  {id:112,cat:"Refrakčné chyby",q:"Liečbou voľby pri afakii je",opts:["okuliarová korekcia","kontaktné šošovky","prednokomorová umelá vnútroočná ošovka","zadnokomorová umelá vnútroočná šošovka"],correct:3},
+  {id:113,cat:"Refrakčné chyby",q:"Presbyopia sa prejaví ak akomodačná šírka klesne pod",opts:["± 1 D","± 10 D","± 4 D","±14 D"],correct:2},
+  {id:114,cat:"Refrakčné chyby",q:"Presbyopia sa začína prejavovať vo veku",opts:["30 – 35 r.","35 – 40 r.","40 – 45 r.","nad 50 r."],correct:2},
+  // === SPOJOVKA ===
+  {id:115,cat:"Spojovka",q:"Medzi prirodzené ochranné mechanizmy spojoviek patrí",opts:["nízka teplota","omývanie slzami","žmurkanie","všetky vyššie uvedené možnosti"],correct:3},
+  {id:116,cat:"Spojovka",q:"Pri ktorom z nasledujúcich stavov nie sú vidieť folikuly",opts:["jarný katar","trachóm","adenovirusová konjunktivitída","streptokoková konjunktivitída"],correct:0},
+  {id:117,cat:"Spojovka",q:"Angulárna konjunktivitída je spôsobená",opts:["staphylokokom","pneumokokom","vírusmi","Morax - Axenfeldovým bacilom"],correct:3},
+  {id:118,cat:"Spojovka",q:"Oči nesmú mať obväz pri",opts:["rohovkovom vrede","hnisavom zápale spojoviek","glaukóme","odlúpení sietnice"],correct:1},
+  {id:119,cat:"Spojovka",q:"Prerastajúce cievy cez limbus rohovky pri trachómovom pannuse sú lokalizované",opts:["pod Descementovou membránou","v stróme","medzi Bowmanovou membránou a strómou","medzi Bowmanovou membránou a epitelom"],correct:3},
+  {id:120,cat:"Spojovka",q:"Dlaždicový vzhľad spojovky vidíme pri",opts:["jarnom katare","angulárnej konjunktivitíde","ekzematóznej konjunktivitíde","trachóme"],correct:0},
+  {id:121,cat:"Spojovka",q:"Kredeizácia u novorodencov sa vykonáva po pôrode",opts:["bezprostredne","na 2. - 3 deň","do 5. dní","nevykonáva sa"],correct:0},
+  {id:122,cat:"Spojovka",q:"Medzi následky trachómu patrí",opts:["pseudoptóza","jazvovité entropium","trichiáza","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:123,cat:"Spojovka",q:"Patognomické rysy trachómu sú všetky okrem",opts:["folikulov","papíl","Herbertových jamiek","pannusu"],correct:1},
+  {id:124,cat:"Spojovka",q:"Kredeizácia u novorodencov sa vykonáva po pôrode",opts:["1% dusičnanom sodným","5 – 10% Povidom – jódom (Betadín)","obe sú správne (a+b)","nevykonáva sa"],correct:2},
+  {id:125,cat:"Spojovka",q:"Úspešná liečba epidemickej keratokonjunktivitídy je pri použití",opts:["oxytetracyklínu","sulphacetamidu","chloramfenikolu","Povidon - jodu (Betadinu)"],correct:1},
+  {id:126,cat:"Spojovka",q:"Pravá membranózna konjunktivitída je spôsobená",opts:["trachómom","Morax-Axenfeld bacillus","vírusmi","diftériou"],correct:3},
+  {id:127,cat:"Spojovka",q:"Phlyctenulózna konjunktivitída je spôsobená",opts:["pneumokokom","pseudomonas pyocyanea","alergiou na endogénny proteín","alergiou na exogénny proteín"],correct:3},
+  {id:128,cat:"Spojovka",q:"Pinguecula je spôsobená infiltráciou",opts:["hyalínom","lipidmi","vápnikom","mastnými kyselinami"],correct:0},
+  {id:129,cat:"Spojovka",q:"Bitotove škvrny sú spojené s",opts:["nedostatkom vitamínu A","nedostatkom vitamínu D","nedostatkom vitamín E","všetky vyššie uvedené"],correct:0},
+  {id:130,cat:"Spojovka",q:"Spojenie keratokonjunktivitis sicca s reumatoidnou artritídou je pri",opts:["Reiterovom syndróme","Sjögrenovom syndróme","Stevens-Johnsonovom syndróme","Mikuliczovom syndróme"],correct:1},
+  {id:131,cat:"Spojovka",q:"Liečba angulárnej konjunktivitídy je",opts:["Oxytetracyklínovou masťou","Oxidom zinočnatým","obe z možnosti (a+b)","žiadne z možností"],correct:1},
+  {id:132,cat:"Spojovka",q:"Bilaterálna lipoidná, nodulárna oblasť na nazálnej strane spojovky je popisovaná ako",opts:["pinguecula","pterygium","phlyctena","pemfigoid"],correct:0},
+  {id:133,cat:"Spojovka",q:"Suché oko nie je pri",opts:["nedostatoku vitamínu A","trachóme v štádiu IV","keratokonjunktivitis sicca","Hornerovom syndróme"],correct:3},
+  {id:134,cat:"Spojovka",q:"Nedostatok vitamínu A môže spôsobiť všetko okrem",opts:["xerózy","keratomalácie","šeroslepoty","dermoidu"],correct:3},
+  {id:135,cat:"Spojovka",q:"Sjögrenov syndróm nie je spojený s",opts:["výskytom u mužov","s polyartritídou","suchosťou očí","suchom v ústach"],correct:0},
+  {id:136,cat:"Spojovka",q:"Baktéria spôsobujúca hnisotok (blenorrhoea) u novorodencov je",opts:["Neisseria gonorrhoeae","stafylokok","streptokok","Neisseria meningitis"],correct:0},
+  {id:137,cat:"Spojovka",q:"Pri zápale spojoviek je hyperémia",opts:["hĺbková","povrchová","zmiešaná","nie je"],correct:1},
+  // === ROHOVKA ===
+  {id:138,cat:"Rohovka",q:"Ktoré z nasledujúcich nie je zdrojom výživy pre rohovku",opts:["vzduch","vnútroočný mok","perilimbálne kapiláry","sklovec"],correct:3},
+  {id:139,cat:"Rohovka",q:"Ktoré z nasledujúcich patogénov nemôžu napadnúť intaktný epitel rohovky",opts:["pneumokoky","N. gonorrhoeae","N. meningitides","C. diphteriae"],correct:0},
+  {id:140,cat:"Rohovka",q:"Liečba hroziacej perforácie pri vrede rohovky zahŕňa všetky okrem",opts:["kontaktných šošoviek","Acetazolamid (Diluran)","Terapeutický rohovkový štep","kauterizácie"],correct:3},
+  {id:141,cat:"Rohovka",q:"Ulcus corneae serpens je spôsobený u dospelých",opts:["Mycobacterium tuberculosis","Pneumokokom","Corynebacterium","všetky vyššie uvedené (a+b+c)"],correct:1},
+  {id:142,cat:"Rohovka",q:"Ektatická jazva, v ktorej je dúhovka inkarcerovaná sa nazýva",opts:["adherentný leukóm","predné synechie","prolaps dúhovky","predný stafylóm"],correct:0},
+  {id:143,cat:"Rohovka",q:"Centrálny rohovkový vred môže byť spojený s",opts:["Herpes vírus","baktériami","hubami","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:144,cat:"Rohovka",q:"Najbežnejší organizmus zodpovedný za vznik hypopyonu pri rohovkovom vrede je",opts:["Staphylococcus","Pneumokok","Pseudomonas","Candida albicans"],correct:1},
+  {id:145,cat:"Rohovka",q:"Znakmi rohovkového vredu sú tieto s výnimkou",opts:["hlienohnisavé sekrécie","bolesť oka","začervenanie oka","slzenie"],correct:0},
+  {id:146,cat:"Rohovka",q:"Steroidy sú kontraindikované pri",opts:["iritíde","rohovkovom vrede","zápale očného nervu","phlyctenulóznej konjunktivitíde"],correct:1},
+  {id:147,cat:"Rohovka",q:"Dendritický rohovkový vred je typický pri",opts:["Varicella zoster","Herpes simplex","Pseudomonas","Aspergillus"],correct:1},
+  {id:148,cat:"Rohovka",q:"Ateromatózny rohovkový vred je",opts:["purulentný","degeneratívny","alergický","nič z vyššie uvedeného"],correct:2},
+  {id:149,cat:"Rohovka",q:"Hutchinsonova triáda zahŕňa všetky okrem",opts:["plochý nos (koreň)","intersticiálna keratitída","Hutchinsonove zuby","poškodenie 8. hlavového nervu (hluchota)"],correct:0},
+  {id:150,cat:"Rohovka",q:"Depozity pri arcus senilis sú spôsobené ukladaním",opts:["lipidov","vápnika","hyalínu","nič z vyššie uvedeného"],correct:0},
+  {id:151,cat:"Rohovka",q:"Pigmentove depozity pri Kaiser-Fleischerovom prstenci sú spôsobené hromadením",opts:["melanínu","hemosiderínu","medi","nič z vyššie uvedeného"],correct:2},
+  {id:152,cat:"Rohovka",q:"Pásovitá keratopatia je spôsobená",opts:["kalciovou degeneráciou","hyalínovou degeneráciou","tukovou degeneráciou","elastickou degeneráciou"],correct:1},
+  {id:153,cat:"Rohovka",q:"Častou príčinou nehojaceho sa rohovkového vredu je",opts:["chronická dakryocystitída","zvýšený vnútroočný tlak","diabetes mellitus","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:154,cat:"Rohovka",q:"K antivirotikám nepatrí",opts:["acyklovir","ketokonazol","jód-deoxyuridín","trifluórtymidín"],correct:1},
+  {id:155,cat:"Rohovka",q:"Ruptúru Descementovej membrány vidíme pri",opts:["keratokonuse","rubeole","glaukóme","retinoblastóme"],correct:0},
+  {id:156,cat:"Rohovka",q:"Bulózna keratopatia postihuje",opts:["Descementovu membránu","epitel","endotel","Bowmanovu membránu"],correct:1},
+  {id:157,cat:"Rohovka",q:"Liečbou voľby pri centrálnom hustom leukóme (5 mm) je",opts:["penetrujúca keratoplastika","lamelárna keratoplastika","tetováž","enukleácia"],correct:0},
+  {id:158,cat:"Rohovka",q:"Kontaktná šošovka",opts:["zvyšuje parciálny tlak kyslíka v rohovke","nemení parciálny tlak kyslíka v rohovke","znižuje parciálny tlak kyslíka v rohovke","nič z vyššie uvedeného"],correct:2},
+  {id:159,cat:"Rohovka",q:"Fluoresceínový test odhalí",opts:["zákaly rohovky","jazvy rohovky","erózie rohovky","skalenie rohovky"],correct:2},
+  {id:160,cat:"Rohovka",q:"Xeróza rohovky a/alebo spojovky je v dôsledku nedostatku",opts:["vitamínu A","vitamínov skupiny B","železa","vápnika"],correct:0},
+  // === SKLÉRA ===
+  {id:161,cat:"Skléra",q:"Hrúbka skléry je",opts:["0,5 mm","0,1 mm","1 mm","2 mm"],correct:2},
+  {id:162,cat:"Skléra",q:"Vortikózne vény vychádzajú zo skléry",opts:["v oblasti ekvátora","4 mm za ekvátorom","4 mm pred ekvátorom","na zadnom póle"],correct:1},
+  {id:163,cat:"Skléra",q:"Zrakový nerv preráža skléru",opts:["anteriórne","posteriórne","na ekvátore","4 mm za limbom rohovky"],correct:1},
+  {id:164,cat:"Skléra",q:"Klasické znaky episkleritídy sú všetky okrem",opts:["ohraničeného uzlíka, 2-3mm od limbu","voľnej pohyblivosti spojovky nad uzlíkom","tvrdého, pohyblivého a jemné uzlíka","postihnutia rohovky a uveálneho traktu"],correct:3},
+  {id:165,cat:"Skléra",q:"Episkleritida a skleritída sú typické",opts:["u žien","ako alergická reakcia na endogénny toxín","súvisiace s ochorením spojivových tkanív","zahŕňajúce postihnutie rohovky a uveálneho traktu"],correct:2},
+  {id:166,cat:"Skléra",q:"Príčina staphylomu je",opts:["zvýšený IOT","skleritída","úraz","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:167,cat:"Skléra",q:"Predný stafylóm vzniká v dôsledku",opts:["perforujúceho rohovkového vredu","penetrujúceho poranenia rohovky","sekundárneho glaukómu","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:168,cat:"Skléra",q:"Skleritída je často spájaná s",opts:["polyarteritis nodosa","systémový lupus erythematosus","dermatomyozitídou","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:169,cat:"Skléra",q:"Liečba episkleritídy zahŕňa všetko okrem",opts:["kortikosteroidov","protizápalových prostriedkov","analgetiká","atropín"],correct:3},
+  {id:170,cat:"Skléra",q:"Medzi príznaky skleritídy patrí",opts:["bolesť","stenčenie skléry","spojenie s ochorením spojivového tkaniva","všetky vyššie uvedené (a+b+c)"],correct:3},
+  // === UVEA ===
+  {id:171,cat:"Uvea",q:"Ktoré z nasledujúcich ochorení nepatrí do etiológie chronickej prednej uveitídy",opts:["heterochromná uveitída","reumatoidná artritída","sarkoidóza","syfilis"],correct:3},
+  {id:172,cat:"Uvea",q:"Iridocyklitída je charakterizovaná",opts:["dilatovanou zrenicou (pupilou)","normálnym vnútroočným tlakom","precipitátmi na rohovke","všetky vyššie uvedené možnosti (a+b+c)"],correct:2},
+  {id:173,cat:"Uvea",q:"Včasným znakom prednej uveitídy je",opts:["precipitáty rohovky","hypopyon","zadné synechie","\"flare\" (tyndalizácia) komorového moku"],correct:3},
+  {id:174,cat:"Uvea",q:"Rubeosis iridis môžeme vidieť pri",opts:["cukrovke","oklúzii centrálnej sietnicovej vény","pri obidvoch (a+b)","pri žiadnom"],correct:2},
+  {id:175,cat:"Uvea",q:"Pri subakútnej uveitíde s glaukómom, nemôže byť podaný",opts:["Pilokarpín","Timolol maleát","Atropín","Eserin"],correct:0},
+  {id:176,cat:"Uvea",q:"Prednú uveitídu zachytávame v súvislosti s",opts:["reumatoidnou artritídou","ankylozujúcou spondylitídou","Reiterovým syndrómom","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:177,cat:"Uvea",q:"Čierne plávajúce body pred očami môžu byť príznakom",opts:["panophthalmitídy","endoftalmitídy","choroiditídy","všetky vyššie uvedené (a+b+c)"],correct:2},
+  {id:178,cat:"Uvea",q:"Úplnú stratu zraku vidíme na začiatku",opts:["panophthalmitídy","orbitálnej celulitídy","trombózy kavernózneho sinu","všetky vyššie uvedené možnosti (a+b+c)"],correct:0},
+  {id:179,cat:"Uvea",q:"Pri albinizme je farba dúhovky",opts:["biela","modrá","ružová","čierna"],correct:2},
+  {id:180,cat:"Uvea",q:"Slaninovité precipitáty na rohovke sú typické pri",opts:["akútnej iritíde","chronickej cyklitíde","centrálnej chorioiditíde","juxtapapilárnej chorioiditíde"],correct:1},
+  {id:181,cat:"Uvea",q:"Pri AIDS sú charakteristické tieto nálezy",opts:["vatové ložiská","cytomegalovírová nekrotizujúca retinitída","Kaposiho sarkóm spojoviek","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:182,cat:"Uvea",q:"Medzi časté príčiny ablácie chorioidey patrí všetko okrem",opts:["pooperačná hypotónia","plastická iridocyklitída","novotvary","centrálna chorioidálna atrofia"],correct:3},
+  {id:183,cat:"Uvea",q:"Anirídia je vrodená chyba s",opts:["absenciou dúhovky","viac ako jednou pupilou","pupila je decentrovaná","hruškovitým kolobóm dúhovky"],correct:0},
+  {id:184,cat:"Uvea",q:"Pri juxtapapilarnej choroiditíde sú lézie v",opts:["makulárnej oblasti","v periférii sietnice","okolo disku zrakového nervu","po celom funde"],correct:2},
+  {id:185,cat:"Uvea",q:"Medzi príznaky choroiditídy nepatrí",opts:["metamorfopsia","fotopsia","fotofóbia","macropsia"],correct:2},
+  {id:186,cat:"Uvea",q:"Termín endoftalmitídy znamená zápal",opts:["vnútornych štruktúr oka","všetkých štruktúr oka","cievovky","sietnice"],correct:0},
+  {id:187,cat:"Uvea",q:"Liek prvej voľby pre akútnu iridocyklitídu je",opts:["Acetazolamid","Atropín","antibiotikum","Acylpyrín"],correct:1},
+  {id:188,cat:"Uvea",q:"Medzi príznaky albinizmu nepatrí",opts:["glaukóm","refrakčná chyba","nystagmus","fotofóbia"],correct:0},
+  {id:189,cat:"Uvea",q:"Uveitída sa nevyznačuje",opts:["hlienohnisavou sekréciou","úzkou pupilou","miernou bolesťou","precipitátmi na rohovke"],correct:0},
+  {id:190,cat:"Uvea",q:"Chronické užívanie steroidov môže viesť k",opts:["atrofii dúhovky","glaukómu","rohovkovým opacitám","retinopatii"],correct:1},
+  {id:191,cat:"Uvea",q:"Hyféma je",opts:["hnis na dne prednej očnej komory","podspojovkové krvácanie","krv na dne prednej očnej komory","krvácanie do sklovca"],correct:2},
+  {id:192,cat:"Uvea",q:"Hypopyon je",opts:["hnis na dne prednej očnej komory","podspojovkové krvácanie","krv na dne prednej očnej komory","krvácanie do sklovca"],correct:0},
+  {id:193,cat:"Uvea",q:"Parasympatikomimetikum je",opts:["Adrenalín","Atropín","Acetylcholín","Guanethidin"],correct:2},
+  {id:194,cat:"Uvea",q:"Sympatikomimetikum je",opts:["Adrenalín","Atropín","Acetylcholín","Guanethidin"],correct:0},
+  {id:195,cat:"Uvea",q:"Parasympatikolytikum je",opts:["Adrenalín","Atropín","Acetylcholín","Guanethidin"],correct:1},
+  {id:196,cat:"Uvea",q:"Sympatikolytikum je",opts:["Adrenalín","Atropín","Acetylcholín","Guanethidin"],correct:3},
+  {id:197,cat:"Uvea",q:"Medzi parasympatikomimetiká nepatrí",opts:["Acetylcholín","Adrenalin","Pilokarpín","Karbachol"],correct:1},
+  {id:198,cat:"Uvea",q:"Medzi parasympatikolytiká nepatrí",opts:["Atropín","Homatropín","Acetylcholín","Skopolamín"],correct:2},
+  {id:199,cat:"Uvea",q:"Medzi sympatikomimetiká nepatrí",opts:["Adrenalín","Noradrenalín","Atropín","Fenylefrin"],correct:2},
+  // === ŠOŠOVKA ===
+  {id:200,cat:"Šošovka",q:"Zhoršené videnie za denného svetla nachádzame pri",opts:["nukleárnej katarakte","kortikálnej katarakte","zonulárnej katarakte","nič z vyššie uvedeného"],correct:0},
+  {id:201,cat:"Šošovka",q:"Kataraktu nájdeme v spojení s",opts:["nedostatku hormónov príštitných teliesok","myotonickej dystrofii","intoxikácii dinitrofenolom","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:202,cat:"Šošovka",q:"Pooperačné splytčenie prednej komory môže byť spôsobené s",opts:["pupilárnym blokom","netesniacou operačnou ranou","odlúpením cievnatky","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:203,cat:"Šošovka",q:"K etiológii komplikovanej katarakty nepatrí",opts:["disciformná keratitída","iridocyklitída","Retinitis pigmentosa","odlúpenie sietnice"],correct:0},
+  {id:204,cat:"Šošovka",q:"Pseudoexfoliácia predného šošovkového puzdra sa často vyskytuje s",opts:["iritídou","zápalom spojiviek","glaukómom","zápalom očného nervu"],correct:2},
+  {id:205,cat:"Šošovka",q:"Ideálne miesto pre implantáciu umelej vnútroočnej šošovky je",opts:["v prednej očnej komore","fixáciou na pupilárnom okraji","v zadnej očnej komore","za zadným puzdrom šošovky"],correct:2},
+  {id:206,cat:"Šošovka",q:"Atak akútneho kongestívneho glaukómu sa môže objaviť pri",opts:["počiatočnom štádiu kortikálnej katarakty","intumescentnej katarakte","sekundárnej katarakte","nukleárnej katarakte"],correct:1},
+  {id:207,cat:"Šošovka",q:"Morgagniho katarakta môže spôsobiť",opts:["sekundárny glaukóm","iritídu","obe vyššie uvedené (a+b)","nič s vyššie uvedeného"],correct:2},
+  {id:208,cat:"Šošovka",q:"Elschnigove perly vychádzajú z",opts:["predného puzdra šošovky","zadného puzdra šošovky","kubických buniek puzdra šošovky","z umelej vnútroočnej šošovky"],correct:2},
+  {id:209,cat:"Šošovka",q:"Výživa šošovky je zabezpečená zo",opts:["vzduchu","komorového moku","sklovca","perilimbálnych kapilár"],correct:1},
+  {id:210,cat:"Šošovka",q:"Sekundárnu kataraktu je vidieť po nasledujcich operáciach",opts:["lensektomia","extrakapsulárna extrakcia šošovky","vitrektomia","intrakapsulárna extrakcia šošovky"],correct:1},
+  {id:211,cat:"Šošovka",q:"Katarakta v tvare rozety je",opts:["traumatická katarakta","diabetická katarakta","koronárna katarakta","komplikovaná katarakta"],correct:0},
+  {id:212,cat:"Šošovka",q:"Nd: YAG laser kapsulotómia sa používa pri liečbe",opts:["diabetickej retinopatie","glaukómu s otvoreným uhlom","sekundárnej katarakty","odlúpení sietnice"],correct:2},
+  {id:213,cat:"Šošovka",q:"Najbežnejším typom radiačnej katarakty je",opts:["predná subkapsulárna","zadná subkapsulárna","difúzna katarakta","oil drop (olejovitá) katarakta"],correct:1},
+  {id:214,cat:"Šošovka",q:"Intrakapsulárna extrakcia šošovky znamená",opts:["odstránenie šošovky bez puzdra","odstránenie šošovky s puzdrom","možnosť implantácie umelej vnútroočnej šošovky do zadnej očnej komory","odstránenie závesného aparátu šošovky"],correct:1},
+  {id:215,cat:"Šošovka",q:"Extrakapsulárna extrakcia šošovky znamená",opts:["odstránenie šošovky bez puzdra","odstránenie šošovky z puzdrom","odstránenie luxovanej šošovky","odstránenie závesného aparátu šošovky"],correct:0},
+  {id:216,cat:"Šošovka",q:"Fakoskleróm je",opts:["kongenitálny sivý zákal šošovky","traumatický sivý zákal šošovky","starecký sivý zákal","častý pri subluxovanej šošovke"],correct:2},
+  {id:217,cat:"Šošovka",q:"Šošovka vekom",opts:["rastie","nemení sa","zmenšuje","hrubne v oblasti ekvátoru"],correct:3},
+  {id:218,cat:"Šošovka",q:"U šošovky sa vekom",opts:["zvyšuje akomodačná šírka","nemení akomodačná šírka","znižuje akomodačná šírka","všetky vyššie uvedené (a+b+c)"],correct:2},
+  {id:219,cat:"Šošovka",q:"Metódou voľby sivého zákalu je",opts:["konzervatívna liečba","chirurgická liečba","balneoterapia","elektroliečba"],correct:1},
+  // === SKLOVEC ===
+  {id:220,cat:"Sklovec",q:"Sklovec nie je pripojený k jednej z nasledujúcich štruktúr",opts:["sietnica","šošovka","cievy sietnice","dúhovka"],correct:3},
+  {id:221,cat:"Sklovec",q:"Ktorá z nasledujúcich položiek nie je zdrojom výživy rohovky",opts:["vzduch","vnútroočná tekutina","perilimbálne kapiláry","sklovec"],correct:3},
+  {id:222,cat:"Sklovec",q:"Asteroidná hyalóza je",opts:["klinicky neškodná","v niektorých prípadoch je indikovaná pars plana vitrektómia","tvorená kryštalickými sférickými telieskami","všetky vyššie uvedené možnosti (a+b+c)"],correct:3},
+  {id:223,cat:"Sklovec",q:"Synchisis scintillans sa nachádza v oku, ktoré prekonalo",opts:["traumu","zápalové ochorenie","oboje (a+b)","po operácii sivého zákalu"],correct:2},
+  {id:224,cat:"Sklovec",q:"Sklovcová degenerácia je typická pri",opts:["krátkozrakosti","cyklitíde","amyloidóze","všetky vyššie uvedené možnosti (a+b+c)"],correct:3},
+  {id:225,cat:"Sklovec",q:"Subhyaloidná hemorágia vzniká medzi",opts:["sietnicou a sklovcom","v sklovci","za sietnicou","v prednej očnej komore"],correct:0},
+  {id:226,cat:"Sklovec",q:"K liečbe krvácania do sklovca nepatrí",opts:["kľudový režim s podpornou rezorpčnou liečbou","fotokoagulácia sietnice","operácia šošovky","vitrektómia"],correct:2},
+  {id:227,cat:"Sklovec",q:"Komplikácie sklovcových zákalov a membrán sú",opts:["edém sietnice","trhlina sietnice","odlúpená sietnica","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:228,cat:"Sklovec",q:"Absces v sklovci sa nenachádza pri",opts:["perforačných poraneniach oka","pooperačných infekciách","hordeole","septikémii"],correct:2},
+  {id:229,cat:"Sklovec",q:"Medzi príčiny sklovcového krvácania nepatrí",opts:["trauma","Ealesova choroba","diabetická retinopatia","chorioitída"],correct:3},
+  {id:230,cat:"Sklovec",q:"Synchisis scintillans je spôsobené",opts:["asteroidnými telieskami","muscae volitantes","kryštálmi cholesterolu","amyloidnou degeneráciou"],correct:2},
+  {id:231,cat:"Sklovec",q:"Vitrektómia je indikovaná pri",opts:["penetračnom poranení s cudzím vnútroočným telieskom","odlúčení sietnice v dôsledku trakčných pruhov","endoftalmitíde","všetky vyššie uvedené možnosti (a+b+c)"],correct:3},
+  {id:232,cat:"Sklovec",q:"Sklovec obsahuje",opts:["kyselinu hyaluronovú","plazmatické proteíny a kolagén","zriedený roztok soli","všetky vyššie uvedené (a+b+c)"],correct:3},
+  // === GLAUKÓM ===
+  {id:233,cat:"Glaukóm",q:"K tvorbe komorovej vody nedochádza",opts:["ultrafiltráciou","aktívnou sekréciou","pasívnou difúziou","syntézou bielkovín"],correct:3},
+  {id:234,cat:"Glaukóm",q:"Sekundárny glaukóm sa nevyskytuje pri",opts:["iritíde","dislokácii šošovky","hyféme","uzávere krátkej ciliárnej tepny"],correct:3},
+  {id:235,cat:"Glaukóm",q:"Dúhový halo efekt okolo zdroju svetla pozoruje pacient pri",opts:["včasných štádiách glaukómu s uzavretým uhlom","skorých štádiách katarakty","akútnej mukopurulentnej konjunktivitíde","pri zákaloch sklovca"],correct:3},
+  {id:236,cat:"Glaukóm",q:"Primárny akútny glaukóm sa prejavuje ako",opts:["exkavácia disku zrakového nervu","špendlíková pupila","zhoršenie zrakových funkcií až na pohyb ruky pred okom","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:237,cat:"Glaukóm",q:"Liek, ktorý sa nepoužíva pri liečbe glaukómu s otvoreným uhlom je",opts:["Epinefrín","kortikosteroidy","Beta adrenergné blokátory","Pilokarpín"],correct:1},
+  {id:238,cat:"Glaukóm",q:"Plytkú prednú komoru môžeme vidieť",opts:["pri adherentnom leukóme","po trabekulektomii","pri glaukóme s uzavretým uhlom","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:239,cat:"Glaukóm",q:"Rýchle zmeny v presbyopickej korekcii je klasický príznak",opts:["neovaskulárneho glaukómu","glaukómu s otvoreným uhlom","glaukómu s uzavretým uhlom","kapsulárneho glaukómu"],correct:2},
+  {id:240,cat:"Glaukóm",q:"Medzi typické defekty zorného poľa pri glaukómovom poškodení nepatrí",opts:["oblúkovitý (arkuátny) skotóm","\"Ring\" (prstencovitý) skotóm","rozšírenie slepej škvrny","binazálna hemianopsia"],correct:3},
+  {id:241,cat:"Glaukóm",q:"Ktorý z nasledujúcich liekov je kontraindikovaný pri primárnom glaukóme",opts:["Atropín","Pilokarpín","Adrenalín","Serín"],correct:0},
+  {id:242,cat:"Glaukóm",q:"Farebné halo efekty nevidíme pri",opts:["akomodácii","glaukóme s úzkym uhlom","steroidnom glaukóme","fakogénnom glaukóme"],correct:0},
+  {id:243,cat:"Glaukóm",q:"Tvrdé oko nájdeme pri",opts:["infantilnom glaukóme","chronickom glaukóme s otvoreným uhlom","absolútnom glaukóme","po antiglaukómovej filtračnej operácii"],correct:2},
+  {id:244,cat:"Glaukóm",q:"Liečba malígneho glaukómu je",opts:["Timolol maleát","Pilokarpín","kortikosteroidy","aspirácia sklovca"],correct:3},
+  {id:245,cat:"Glaukóm",q:"Exkavácia teča zrakového nervu nie je znakom pri",opts:["Megalocornea","chronickom glaukóme s otvoreným uhlom","chronickom glaukóme s uzavretým uhlom","kongenitálnom glaukóme"],correct:0},
+  {id:246,cat:"Glaukóm",q:"Najčastejšie príznaky u pacientov s primárnym glaukómom s otvoreným uhlom sú",opts:["bolesť očí","bolesť hlavy","farebné halo efekty","postupné zhoršenie zrakových funkcií"],correct:3},
+  {id:247,cat:"Glaukóm",q:"Medzi lieky používané pri primárnom glaukóme s otvoreným uhlom patrí",opts:["Timolol maleát","Atropín","steroidy","antibiotiká"],correct:0},
+  {id:248,cat:"Glaukóm",q:"Medzi klinické prejavy absolútneho glaukómu nepatrí",opts:["slepota","bolesť","plytká predná komora","retrobulbárna neuritída"],correct:3},
+  {id:249,cat:"Glaukóm",q:"Periférne predné synechie sa vyskytujú pri",opts:["glaukóme s otvoreným uhlom","glaukóme s uzavretým uhlom","neovaskulárnom glaukóme","luxácii šošovky"],correct:1},
+  {id:250,cat:"Glaukóm",q:"Provokačný test pre glaukóm s otvoreným uhlom je",opts:["pobyt v tme","vodný test","test venóznej kongescie","všetky vyššie uvedené (a+b+c)"],correct:0},
+  {id:251,cat:"Glaukóm",q:"Medzi patologické stavy oka spojené s uzavretým uhlom nepatrí",opts:["hypermetropia","plytká predná komora","veľká šošovka","široký uhol"],correct:3},
+  {id:252,cat:"Glaukóm",q:"Medzi príčiny zvýšeného vnútroočného tlaku pri kongenitálnom glaukóme nepatrí",opts:["štenčenie skléry","vaskularizácia rohovky","prominencia zakrivenia rohovky","prasknutie Descementovej membrány"],correct:1},
+  {id:253,cat:"Glaukóm",q:"Na bolesť pri absolútnom glaukóme je najúčinnejšie",opts:["analgetikum","retrobulbárna injekcia alkoholu","trabekulektómia","miotiká"],correct:0},
+  {id:254,cat:"Glaukóm",q:"Pri uzavretom uhle, profylaktickú liečbu na druhom oku predstavuje",opts:["Nd: YAG laser iridotómia","periférna iridotomia","podanie pilokarpínu","retrobulbárna injekcie alkoholu"],correct:0},
+  {id:255,cat:"Glaukóm",q:"Prvou možnosťou liečby pri primárnom glaukóme s otvoreným uhlom je",opts:["cyclodialýza","iridektomia","cyclodiatermia","nechirurgická – konzervatívna liečba"],correct:3},
+  {id:256,cat:"Glaukóm",q:"Fyziologická hodnota vnútroočného tlaku je",opts:["do 10 torr. Hg","10 – 15 torr. Hg","15 – 20 torr. Hg","nad 20 torr. Hg"],correct:2},
+  {id:257,cat:"Glaukóm",q:"Fyziologicky najvyššia hodnota vnútroočného tlaku je",opts:["nad ránom","cez obed","v skorých večerných hodinách","po obede"],correct:0},
+  {id:258,cat:"Glaukóm",q:"Absolútny glaukóm označuje",opts:["terminálne štádium glaukómového ochorenia","typ sekundárneho glaukómu","oko po antiglaukómovej operácii","glaukóm u detí"],correct:0},
+  {id:259,cat:"Glaukóm",q:"Laser sa používa pri",opts:["glaukóme s uzatvoreným uhlom","glaukóme s otvoreným uhlom","odlúčení sietnice","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:260,cat:"Glaukóm",q:"Topografia terča zrakového nervu a vyšetrenie vrsty nervových vlákien sietnice sa nerobí prístrojom",opts:["OCT-optická koherenčná tomografia","USG-ultrasonografia","HRT-Heidelbergský retinálny tomograf","GDx-polarimetria"],correct:1},
+  {id:261,cat:"Glaukóm",q:"Vyšetrenie šírky iridokorneálneho uhlu je",opts:["goniotomia","gonioskopia","goniovízia","goniolýza"],correct:1},
+  {id:262,cat:"Glaukóm",q:"Pri očnej hypertenzii nájdeme",opts:["vyšší vnútroočný tlak","výpad v zornom poli","exkaváciu zrakového nervu","všetky uvedené"],correct:0},
+  {id:263,cat:"Glaukóm",q:"Bolesť pri absolútnom glaukóme vieme zmierniť",opts:["analgetiká","retrobulbárna injekcia alkoholu","RTG antidolorózne ožiarenie","všetky uvedené (a+b+c)"],correct:3},
+  {id:264,cat:"Glaukóm",q:"Najúčinnejšou možnosťou liečby pri vrodenom glaukóme je",opts:["lokálne antiglaukomatiká - kvapky","Trabekulotomia, Goniotomia","Cyklodialýza","Trabekulektomia"],correct:3},
+  {id:265,cat:"Glaukóm",q:"Najčastejšou možnosťou liečby pri primárnom glaukóme s otvoreným uhlom",opts:["Cyklodialýza","Iridektomia","Cyklodiatermia","nechirurgická- lokálne antiglaukomatiká"],correct:3},
+  // === SIETNICA ===
+  {id:266,cat:"Sietnica",q:"Retinoblastóm je",opts:["najčastejšie sa vyskytujúci vnútroočný nádor u dospelých","nádor detského veku","najčastejšie liečený evisceráciou bulbu","nádor uveálneho tkaniva"],correct:1},
+  {id:267,cat:"Sietnica",q:"Medzi neskoré klinické príznaky retinitis pigmentosa nepatrí",opts:["normálne zrakové funkcie","voskovožltý terč zrakového nervu","redukcia ciev sietnice","rúrkovité videnie"],correct:0},
+  {id:268,cat:"Sietnica",q:"Diabetická retinopatia je charakterizovaná",opts:["povrchovým krvácaním sietnice","perivaskulitidou","mikroaneuryzmami","zmenami v oblasti A-V kríženia"],correct:2},
+  {id:269,cat:"Sietnica",q:"Toxoplazmóza zvyčajne postihuje",opts:["dúhovku","ciliárne teliesko","makulu","ora serrata"],correct:2},
+  {id:270,cat:"Sietnica",q:"Vzhľad očného pozadia typu \"soľ a korenie\" vidíme pri",opts:["malomocenstve","retinitis pigmentosa","vrodenom syfilise","toxoplazmóze"],correct:2},
+  {id:271,cat:"Sietnica",q:"Rhegmatogenne odlúpenie sietnice je spôsobené",opts:["nádorom","trhlinou sietnice","sklovcovým krvácaním","proliferatívnou retinopatiou"],correct:1},
+  {id:272,cat:"Sietnica",q:"Najčastejší vnútroočný nádor sietnice u detí je",opts:["malígny melanóm","retinoblastóm","diktyom","meduloepiteliom"],correct:1},
+  {id:273,cat:"Sietnica",q:"Medzi príčiny sekundárneho odlúčenia sietnice nepatrí",opts:["vnútroočný nádor","diera makuly","exsudatívna chorioiditída","krvácanie medzi sietnicu a chorioideou"],correct:1},
+  {id:274,cat:"Sietnica",q:"Sietnica sa po smrti stáva",opts:["transparentnou","bielou","čiernou","červenou"],correct:1},
+  {id:275,cat:"Sietnica",q:"Voskovo biele škvrny na sietnici vidíme pri",opts:["sarkoidóze","toxokaróze","syfilis","cytomegalovírus"],correct:0},
+  {id:276,cat:"Sietnica",q:"Pri retinitis pigmentosa pigmentácie v sietnici sú lokalizované",opts:["na zadnom póle","v okolí ciev sietnice","na periferérii sietnice","na terči zrakového nervu"],correct:2},
+  {id:277,cat:"Sietnica",q:"Patológia snežnej slepoty postihuje",opts:["rohovku","dúhovku","sietnicu","papilu"],correct:0},
+  {id:278,cat:"Sietnica",q:"Jeden z prvých príznakov pri diabetickej retinopatie oftalmoskopicky viditeľný je",opts:["retinálne hemorágie","mikroaneuryzmy","mäkké exsudáty","tvrdé exsudáty"],correct:1},
+  {id:279,cat:"Sietnica",q:"Oklúzie centrálnej retinálnej vény najčastejšie postihujú pacientov s",opts:["arteriosklerózou","hypertenziou","orbitálnou celulitídou","uveitídou"],correct:1},
+  {id:280,cat:"Sietnica",q:"Neovaskulárny glaukóm možno liečiť",opts:["trabekulektómiou","pilokarpínou","panretinálnou koaguláciou","Timolol maleátom"],correct:2},
+  {id:281,cat:"Sietnica",q:"Hlavný príznak hypertenznej neuroretinopatie je",opts:["zmeny na arterio-venóznom krížení","plamienkovité hemorágie","edém terča zrakového nervu","mäkké exsudáty"],correct:2},
+  {id:282,cat:"Sietnica",q:"Príznakom retinoblastómu môže byť",opts:["slepé \"mačacie\" oko","hypopyon s ezotropiou","zväčšenie očnej gule","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:283,cat:"Sietnica",q:"Nyktalopia (šeroslepota) sa nenachádza pri",opts:["Oguchiho chorobe","rozsiahlej chorioretinitíde","retinitis pigmentosa","toxokaróze"],correct:3},
+  {id:284,cat:"Sietnica",q:"Rúrkovité videnie je typické pri",opts:["edéme terča zrakového nervu","makulárnom edéme","oklúzii centrálnej retinálnej artérie","retinitis pigmentosa"],correct:3},
+  {id:285,cat:"Sietnica",q:"Vagónkovitý vzhľad ciev pri oftalmoskopii je pri",opts:["oklúzii centrálnej retinálnej artérie","oklúzii centrálnej retinálnej vény","hypertenzii","cukrovke"],correct:0},
+  {id:286,cat:"Sietnica",q:"Ophthtalmia photoelectrica je spôsobená",opts:["infračervenými lúčmi","ultrafialovým žiarením","vyšetrením na štrbinovej lampe","trachómom"],correct:1},
+  {id:287,cat:"Sietnica",q:"Ktorá z nasledujúcich možností platí pre diabetickú retinopatiu",opts:["vždy spojená s hypertenziou","videná len pri nedostatočne kompenzovanom diabete","výskyt sa zvyšuje s dĺžkou trvania choroby","podmienená prognózou ochorenia"],correct:2},
+  {id:288,cat:"Sietnica",q:"Jodopsín sa nachádza v",opts:["pigmentovom epiteli sietnice","v čapíkoch","v tyčinkách","v bipolárnych bunkách sietnice"],correct:1},
+  {id:289,cat:"Sietnica",q:"Rodopsín sa nachádza v",opts:["pigmentovom epiteli sietnice","v čapíkoch","v tyčinkách","v bipolárnych bunkách sietnice"],correct:2},
+  // === ZRAKOVÝ NERV ===
+  {id:290,cat:"Zrakový nerv",q:"K náhlej strate zraku nedochádza pri",opts:["retrobulbárnej neuritíde","edéme terča zrakového nervu","oklúzii centrálne retinálnej artérie","oklúzii centrálnej retinálnej vény"],correct:1},
+  {id:291,cat:"Zrakový nerv",q:"Charakteristickým znakom retrobulbárnej neuritídy je",opts:["hyperémia papily","porucha pupilárnej reakcie","ciliárna injekcia","atrofia zrakového nervu"],correct:1},
+  {id:292,cat:"Zrakový nerv",q:"Videnie je rapídne znížene pri",opts:["neuritíde","edéme terča zrakového nervu","pseudopapillitíde","všetky vyššie uvedené možnosti (a+b+c)"],correct:0},
+  {id:293,cat:"Zrakový nerv",q:"Toxická amblyopia je najčastejšie spôsobená",opts:["izonidrazidom","rifampicínom","ethambutolom","pyrazinamidom"],correct:2},
+  {id:294,cat:"Zrakový nerv",q:"Rozšírenie slepej škvrny sa vyskytuje pri",opts:["edéme terča zrakového nervu","papillitíde","retrobulbárnej neuritíde","orbitocelulitíde"],correct:0},
+  {id:295,cat:"Zrakový nerv",q:"Zneostrenie okrajov terča zrakového nervu je typické pri",opts:["pseudoneuritíde","papillitíde","malígnej hypertenzii","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:296,cat:"Zrakový nerv",q:"Normálny pomer jamky a disku (C/D pomer) na terči zrakového nervu je",opts:["0,2","0,4","0,6","0,9"],correct:0},
+  {id:297,cat:"Zrakový nerv",q:"Jednou z najčastejších príčinou neuritídy je",opts:["Herpes zoster","Sclerosis multiplex","Uveitída","Diabetes mellitus"],correct:1},
+  {id:298,cat:"Zrakový nerv",q:"Medzi liečbu retrobulbárnej neuritídy nepatrí",opts:["retrobulbárna injekcie dexametazónu","antioxidanciá","vitamíny skupiny B","vazodilatanciá"],correct:1},
+  {id:299,cat:"Zrakový nerv",q:"Voskovožltý terč vidíme pri",opts:["odlúpení sietnice","Retinitis pigmentosa","primárnej atrofii zrakového nervu","postneuritickej atrofii zrakového nervu"],correct:1},
+  {id:300,cat:"Zrakový nerv",q:"Marcus Gunn pupila je typická pri",opts:["retrobulbárnej neuritíde","papillitíde","toxickej amblyopii","edéme terča"],correct:0},
+  {id:301,cat:"Zrakový nerv",q:"Medzi časté príčiny edému terča zrakového nervu patrí",opts:["intrakraniálny nádor","4. stupeň hypertenznej retinopatie","subdurálny hematóm","všetky vyššie uvedené možnosti (a+b+c)"],correct:3},
+  {id:302,cat:"Zrakový nerv",q:"Rozšírenie slepej škvrny je príznakom",opts:["zákalov v centre sklovcovej dutiny","papillitídy","edému terča zrakového nervu","odlúpenia sietnice"],correct:2},
+  {id:303,cat:"Zrakový nerv",q:"Liečba otravy metanolom zahŕňa",opts:["Ethylalkohol","výplach žalúdka","podanie alkalií","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:304,cat:"Zrakový nerv",q:"Predná ischemická neuropatia zrakového nervu (AION) vzniká v dôsledku",opts:["ťažkej anémie","temporálnej arteritídy","akútneho kongestívneho glaukómu","všetky vyššie uvedené možnosti (a+b+c)"],correct:3},
+  // === ÚRAZY OKA ===
+  {id:305,cat:"Úrazy oka",q:"Medzi najzávažnejšie ohrozenia zraku patrí",opts:["tupý úder do oka","zlomenina foramen optikum","jednostranná protrúzia","Hornerov syndróm"],correct:1},
+  {id:306,cat:"Úrazy oka",q:"Najvážnejšou komplikáciou traumatickej hyfémy je",opts:["iridocyklitída","iridodialýza","hematokornea","sideróza bulbu"],correct:2},
+  {id:307,cat:"Úrazy oka",q:"Zhluky hnedých amorfných pigmentových granúl na prednej kapsule šošovky (Vossiusov prstenec) vidíme pri",opts:["iridocyklitíde","hyféme","glaukóme s uzavretým uhlom","tupom poranení oka"],correct:3},
+  {id:308,cat:"Úrazy oka",q:"Komplikáciou v priebehu liečby penetrujúceho poranenia oka môže byť",opts:["subluxácia šošovky","krvácanie do sietnice","sympatická oftalmia","iridocyklitída"],correct:2},
+  {id:309,cat:"Úrazy oka",q:"Katarakta typu roseta môže byť vo vzácnych prípadoch spojená",opts:["kontúznou kataraktou","komplikovanou kataraktou","diabetickou kataraktou","vrodenou kataraktou"],correct:0},
+  {id:310,cat:"Úrazy oka",q:"Pri zranení 16 ročného chlapca úderom tenisovej loptičky do oka môžeme vidieť všetko okrem",opts:["hypopyonu","hyfémy","subluxácie šošovky","subkonjunktiválneho krvácania"],correct:0},
+  {id:311,cat:"Úrazy oka",q:"Tvar pupily v tvare \"D\" vidíme pri",opts:["iridocyklitíde","iridodialýze","glaukóme","dislokácii šošovky"],correct:1},
+  {id:312,cat:"Úrazy oka",q:"Medzi inertné cudzie telesá nepatrí",opts:["zlato","striebro","meď","platina"],correct:2},
+  {id:313,cat:"Úrazy oka",q:"Berlinov edém vidíme pri",opts:["syfilise","toxocare","trombóze kavernózneho sinusu","tupom poranení oka"],correct:3},
+  {id:314,cat:"Úrazy oka",q:"Ultrafialové (UV) lúče poškodzujú",opts:["epitel rohovky","dúhovku","zadnú kapsulu šošovky","sietnicu"],correct:0},
+  {id:315,cat:"Úrazy oka",q:"Pri pozorovaní zatmenia slnka bez ochranných pomôcok dôjde k poškodeniu",opts:["epitelu rohovky","dúhovky","zadnej kapsuly šošovky","sietnice"],correct:3},
+  {id:316,cat:"Úrazy oka",q:"Infračervené (IF) lúče poškodzujú",opts:["epitel rohovky","dúhovku","zadnú kapsulu šošovky","sietnicu"],correct:0},
+  {id:317,cat:"Úrazy oka",q:"Kyseliny spôsobujú",opts:["koagulačnú nekrózu","kolikvačnú nekrózu","obe vyššie uvedené (a+b)","nemajú vplyv na rohovku a spojovku"],correct:0},
+  {id:318,cat:"Úrazy oka",q:"Zásady spôsobujú",opts:["koagulačnú nekrózu","kolikvačnú nekrózu","obe vyššie uvedené (a+b)","nemajú vplyv na rohovku a spojovku"],correct:1},
+  {id:319,cat:"Úrazy oka",q:"Pri poleptaní spojovky vápnom použijeme na výplach spojovkového vaku",opts:["slabý roztok kyseliny","slabý roztok zásady","podporíme slzotvorbu","vodu (fyziologický roztok)"],correct:3},
+  {id:320,cat:"Úrazy oka",q:"Pri poleptaní spojovky kyselinou mravčou použijeme na výplach spojovkového vaku",opts:["slabý roztok kyseliny","slabý roztok zásady","podporíme slzotvorbu","vodu (fyziologický roztok)"],correct:3},
+  {id:321,cat:"Úrazy oka",q:"Chalcosis je impregnácia štruktúr oka z cudzích vnútroočných teliesok",opts:["medených","železných","hliníkových","olovených"],correct:0},
+  {id:322,cat:"Úrazy oka",q:"Siderosis je impregnácia štruktúr oka z cudzích vnútroočných teliesok",opts:["medených","železných","hliníkových","olovených"],correct:1},
+  // === STRABIZMUS ===
+  {id:323,cat:"Strabizmus",q:"Všetky štyri priame svaly vychádzajú z",opts:["spoločného šľachového prstenca okolo foramen opticum","bázy orbity","stropu orbity","ekvátoru očnej gule"],correct:0},
+  {id:324,cat:"Strabizmus",q:"III. hlavový nerv inervuje všetky svaly okrem",opts:["dolného šikmého","dolného priameho","horného šikmého","horného priameho"],correct:2},
+  {id:325,cat:"Strabizmus",q:"Alternujúce divergentné škúlenie je forma",opts:["konkomitantného škúlenia","paralytického škúlenia","manifestného škúlenia","latentného škúlenia"],correct:0},
+  {id:326,cat:"Strabizmus",q:"Vertikálne svaly zvierajú uhol s optickou osou",opts:["45°","23°","51°","67°"],correct:1},
+  {id:327,cat:"Strabizmus",q:"Diplopia je charakteristickým znakom pri",opts:["monokulárnom konkomitantnom škúlení","alternujúcom konkomitantnom škúlení","paralytickom škúlení","manifestnom škúlení"],correct:2},
+  {id:328,cat:"Strabizmus",q:"Oftalmoplegia externa postihuje",opts:["všetky vonkajšie okohybné svaly oka","všetky vnútorné očné svaly (dúhovky a riasnatého tela)","svaly orbity a vonkajšie svaly očnej gule","všetky vonkajšie okohybné svaly oka a všetky vnútorné očné svaly"],correct:0},
+  {id:329,cat:"Strabizmus",q:"Oftalmoplegia interna postihuje",opts:["všetky vonkajšie okohybné svaly oka","všetky vnútorné očné svaly (dúhovky a riasnatého tela)","svaly orbity a vonkajšie svaly očnej gule","všetky vonkajšie okohybné svaly oka a všetky vnútorné očné svaly"],correct:1},
+  {id:330,cat:"Strabizmus",q:"Oftalmoplegia totalis postihuje",opts:["všetky vonkajšie okohybné svaly oka","všetky vnútorné očné svaly (dúhovky a riasnatého tela)","svaly orbity a vonkajšie svaly očnej gule","všetky vonkajšie okohybné svaly oka a všetky vnútorné očné svaly"],correct:3},
+  {id:331,cat:"Strabizmus",q:"Konkomitantné konvergentné škúlenie vidíme pri",opts:["hypermetropii","zákaloch v optických médiách","vrodenej myopii","paralýza vonkajšieho priameho svalu"],correct:0},
+  {id:332,cat:"Strabizmus",q:"Medzi rôzne stupne binokulárneho videnia nepatrí",opts:["stereopsia","simultálna makulárna percepcia","divergencia","fúzia"],correct:2},
+  {id:333,cat:"Strabizmus",q:"Abdukcia je pohyb oka smerom",opts:["dovnútra","navonok","hore","dole"],correct:1},
+  {id:334,cat:"Strabizmus",q:"Addukcia je pohyb oka smerom",opts:["dovnútra","navonok","hore","dole"],correct:0},
+  {id:335,cat:"Strabizmus",q:"Sursumdukcia je pohyb oka smerom",opts:["dovnútra","navonok","hore","dole"],correct:2},
+  {id:336,cat:"Strabizmus",q:"Deorsumdukcia je pohyb oka smerom",opts:["dovnútra","navonok","hore","dole"],correct:3},
+  {id:337,cat:"Strabizmus",q:"Pri operácii strabizmu: retropozícia svalu znamená posunutie úponu",opts:["dole","hore","dopredu","dozadu"],correct:3},
+  {id:338,cat:"Strabizmus",q:"Pri operácii strabizmu: anteropozícia svalu znamená posunutie úponu",opts:["dole","hore","dopredu","dozadu"],correct:2},
+  {id:339,cat:"Strabizmus",q:"Esofória je",opts:["latentný strabizmus","manifestný strabizmus","alternujúci strabizmus","paralelné postavenie bulbov"],correct:0},
+  {id:340,cat:"Strabizmus",q:"Esotropia je",opts:["latentný strabizmus","manifestný strabizmus","alternujúci strabizmus","paralelné postavenie bulbov"],correct:1},
+  {id:341,cat:"Strabizmus",q:"Pri konvergencii sú optické osi oboch očí",opts:["zbiehavé","paralelné","rozbiehavé","nič z vyššie uvedeného"],correct:0},
+  {id:342,cat:"Strabizmus",q:"Pri divergencii sú optické osi oboch očí",opts:["zbiehavé","paralelné","rozbiehavé","nič z vyššie uvedeného"],correct:2},
+  // === MIHALNICE ===
+  {id:343,cat:"Mihalnice",q:"Vyvrátenie okraja mihalnice sa nazýva",opts:["kolobom","pterygium","ektropium","entropium"],correct:2},
+  {id:344,cat:"Mihalnice",q:"Privrátenie okraja mihalnice sa nazýva",opts:["kolobom","pterygium","ektropium","entropium"],correct:3},
+  {id:345,cat:"Mihalnice",q:"Chalazion je chronický zápalový granulóm z",opts:["Meibomskej žľazy","Zeissovej žľazy","Mollovej potnej žľazy","Wolfringovej žľazy"],correct:0},
+  {id:346,cat:"Mihalnice",q:"Polmesiačikovitá kožná riasa, ktorá sa nachádza nad a niekedy prekrýva vnútorný kútik sa nazýva",opts:["kolobom mihalnice","epicantus","kryptofthalmus","mikroblefaron"],correct:1},
+  {id:347,cat:"Mihalnice",q:"Hordeolum je zápal",opts:["okraja mihalnice","tarzálnej platničky","Meibomovej žľazy","Zeissovej žľazy"],correct:3},
+  {id:348,cat:"Mihalnice",q:"Lagoftalmus je stav",opts:["neúplného uzavretia mihalnicovej štrbiny","poklesu hornej mihalnice pod jej fyziologický stav","vyvrátenia marga mihalnice","nič z vyššie uvedeného"],correct:0},
+  {id:349,cat:"Mihalnice",q:"Pre lagoftalmus platí",opts:["neúplné uzavretie očnej štrbiny","pri zatvorení mihalníc je vidieť časť bulbu","rohovka nie je krytá a je zvýšené riziko keratitídy","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:350,cat:"Mihalnice",q:"Paralytická ptóza je spôsobená plnou alebo čiastočnou obrnou",opts:["III. hlavového nervu","IV. hlavového nervu","VI. hlavového nervu","VII. hlavového nervu"],correct:0},
+  {id:351,cat:"Mihalnice",q:"Blefaritída je zápal",opts:["mihalnice","riasy","marga mihalnice","Mollovej žľazy"],correct:2},
+  {id:352,cat:"Mihalnice",q:"Najčastejšou komplikáciou lagoftalmu je",opts:["hnisavý zápal spojoviek","keratitída","entropium","trichiáza"],correct:1},
+  {id:353,cat:"Mihalnice",q:"Termín \"madarosis\" znamená",opts:["absencia rias","viacnásobné rady rias","nesprávny rast rias","žiadne z vyššie uvedeného"],correct:0},
+  {id:354,cat:"Mihalnice",q:"Medzi príčiny jazvovitého entropia patrí",opts:["trachóm IV. štádia","ulcerózna blefaritída","popálenie","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:355,cat:"Mihalnice",q:"Pseudoptóza je videná pri",opts:["ftíze bulbu","enofthalme","edéme hornej mihalnice","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:356,cat:"Mihalnice",q:"Medzi klinické príznaky symblefara patrí",opts:["diplopia","lagoftalmus","zohyzdenie","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:357,cat:"Mihalnice",q:"Levator palpebrae superior je inervovaný z",opts:["III. hlavového nervu","IV. hlavového nervu","V. hlavového nervu","VII. hlavového nervu"],correct:0},
+  {id:358,cat:"Mihalnice",q:"Liečba trichiázy spočíva v",opts:["epilácii","lokálne podanie ATB","parciálnej blepharoraphii","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:359,cat:"Mihalnice",q:"Medzi kompenzačné zmeny pri ťažkej bilaterálnej ptóze patrí",opts:["zdvihnutie obočia","vrásky kože čela","sklonenie hlavy dozadu","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:360,cat:"Mihalnice",q:"Najbežnejším typom karcinómu mihalnice je",opts:["adenokarcinóm","melanóm","bazocelulárny karcinóm","squamózny, spinocelulárny karcinóm"],correct:2},
+  {id:361,cat:"Mihalnice",q:"Vrodené znamienka sú najčastejšie",opts:["blízko limbu","na vonkajšom kútiku oka","na tarzálnych spojivkách","na margu mihalnice"],correct:3},
+  {id:362,cat:"Mihalnice",q:"Keratitis e lagophtalmo je dôsledok",opts:["entropia","ektropia","nedostatočneho uzatvorenia mihalnicovej štrbiny","príliš uzatvorenej mihalnicovej štrbiny"],correct:2},
+  // === SLZNÝ APARÁT ===
+  {id:363,cat:"Slzný aparát",q:"Epifora sa vyskytuje pri",opts:["iritíde","trachóme","chronickej dacryocystitíde","akútnom kongestívnom glaukóme"],correct:2},
+  {id:364,cat:"Slzný aparát",q:"Medzi serózne žľazy nepatrí",opts:["slzná žľaza","Krausove žľazy","Meibomove žľazy","slinné žľazy"],correct:2},
+  {id:365,cat:"Slzný aparát",q:"Oklúzia slzného kanálika môže vznikúť v dôsledku",opts:["IDU (jod-dezoxyuridin) očné kvapky","rias","zjazvenia","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:366,cat:"Slzný aparát",q:"Prídatné slzné žľazy sú",opts:["Krauseho žľazy","Wolfringove žľazy","oboje (a+b)","žiadne"],correct:2},
+  {id:367,cat:"Slzný aparát",q:"Slzný film je zložený z",opts:["mukóznej, vodnej a lipidovej vrstvy","vodnej a lipidovej vrstvy","lipidovej a mukóznej vrstvy","vodnej a mukóznej vrstvy"],correct:0},
+  {id:368,cat:"Slzný aparát",q:"Slzovod ústi v nose v oblasti",opts:["Meatus superior","Meatus mediális","Meatus inferior","nosovej prepážky"],correct:2},
+  {id:369,cat:"Slzný aparát",q:"Voľbou liečby vrodených dacryocystitíd je",opts:["masáž, sondovanie a prestrek slzných ciest","Dacryocystektómia","Dacryocystorhinostomia (DCR)","uzáver slzných bodov"],correct:0},
+  {id:370,cat:"Slzný aparát",q:"Slzy sú produkované u novorodenca po",opts:["1. týždni","2. týždni","3. týždni","4. týždni"],correct:3},
+  {id:371,cat:"Slzný aparát",q:"Liečba suchého oka zahŕňa",opts:["umelé slzy","vitamín A","zátky do slzných bodov","všetky vyššie uvedené (a+b+c)"],correct:3},
+  // === ORBITA ===
+  {id:372,cat:"Orbita",q:"Kompletné ochrnutie extraokulárnych svalov sa vyskytuje pri",opts:["orbitocelulitíde","panophthalmitíde","trombóze kavernózneho sinusu","nič z vyššie uvedeného"],correct:2},
+  {id:373,cat:"Orbita",q:"Život ohrozujúci stav pri zápalových ochoreniach orbity predstavuje",opts:["septická tromboflebitída","trombóza kavernózneho sinusu","meningitída","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:374,cat:"Orbita",q:"Termín \"enophthalmus\" znamená",opts:["absencia očnej gule","posun oka smerom dopredu","posunutie oka smerom dovnútra","atrofický bulbus"],correct:2},
+  {id:375,cat:"Orbita",q:"Termín \"anophthalmus\" znamená",opts:["absencia očnej gule","posun oka smerom dopredu","posunutie oka smerom dovnútra","atrofický bulbus"],correct:0},
+  {id:376,cat:"Orbita",q:"Orbitocelulitída sa môže vyskytovať pri",opts:["penetrujúcich poraneniach orbity","tvárovom erysipele","septikémii","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:377,cat:"Orbita",q:"Najnebezpečnejšou komplikáciou orbitocelulitídy je",opts:["tvorba abscesu","protrúzia","diplopia","rozšírenie do lebečnej dutiny"],correct:3},
+  {id:378,cat:"Orbita",q:"Pulzujúca protrúzia sa nachádza pri",opts:["orbitálnych varixoch","artériovenóznej aneuryzme","trombóze kavernózneho sinusu","thyreotoxikóze"],correct:1},
+  {id:379,cat:"Orbita",q:"Medzi vyšetrovacie metódy pri protrúzii bulbu nepatrí",opts:["CT","exophthalmometria","magnetická rezonancia","elektroretinografia"],correct:3},
+  {id:380,cat:"Orbita",q:"Orbita (očnica)",opts:["je vystlaná periostom - periorbitou","pri vchode sa nachádza septum orbitale","očná guľa tvorí asi 20% jej obsahu","všetky vyššie uvedené (a+b+c)"],correct:3},
+  {id:381,cat:"Orbita",q:"Kostená orbita je tvorená zo",opts:["6 kostí","7 kostí","8 kostí","9 kostí"],correct:1},
+  {id:382,cat:"Orbita",q:"Ktorá/-é z paranazálnych dutín má komunikáciu s obitou",opts:["sphenoidálne + ethmoidálne","maxilárna","frontálna","nemá komunikáciu"],correct:1},
+  {id:383,cat:"Orbita",q:"Spodinu orbity prevažne tvorí",opts:["Os temporale","Os lacrimale","Os maxillae","Os zygomaticum"],correct:3},
+  {id:384,cat:"Orbita",q:"Exophtalmus je",opts:["posun očnej gule dopredu","posun očnej gule dozadu","posun očnej gule laterálne","posun očnej gule mediálne"],correct:0},
+  {id:385,cat:"Orbita",q:"Enophtalmus je",opts:["posun očnej gule dopredu","posun očnej gule dozadu","posun očnej gule laterálne","posun očnej gule mediálne"],correct:1},
+  {id:386,cat:"Orbita",q:"Exoftalmometriou meriame",opts:["postavenie očnej gule v orbite","deviáciu očnej gul","vzdialenosť medzi očami","polohu očnej gule v očnici"],correct:3},
+  {id:387,cat:"Orbita",q:"Pri exoftalmometrii meriame vzdialenosť medzi",opts:["vcholom rohovky a vstupom do orbity","vrcholom rohovky a mihalnicou","vrcholom rohovky a ekvátorom očnej gule","vrcholom rohovky a temporálnym okrajom očnice"],correct:3},
+  {id:388,cat:"Orbita",q:"Fyziologická hodnota vzdialenosti vrcholu rohovky od temporálneho okraja očnice je",opts:["10 – 15 mm","15 – 18 mm","18 – 20 mm","20 – 25 mm"],correct:1},
+  // === MORFOLÓGIA ===
+  {id:389,cat:"Morfológia",q:"Predozadný priemer oka (očnej gule) u dospelého je",opts:["10 mm","20 mm","24 mm","10 cm"],correct:2},
+  {id:390,cat:"Morfológia",q:"Medzi kosti orbity nepatrí",opts:["Os temporale","Os lacrimale","Os sphenoidale","Os zygomaticum"],correct:0},
+  {id:391,cat:"Morfológia",q:"Tenonská fascia (kapsula)",opts:["tvorí obal okolo očnej gule","je súčasťou fibrózneho obalu očnej gule","je za očnou guľou v orbite","nič z uvedeného"],correct:0},
+  {id:392,cat:"Morfológia",q:"Canalis n. optici",opts:["spája orbitu s paranazálnymi dutinami","nachádza sa na lebečnej spodine","nahrádza orbitálne fisúry","spája hrot orbity s dutinou lebky"],correct:3},
+  {id:393,cat:"Morfológia",q:"Musculus orbicularis oculi je inervovaný",opts:["III. hlavovým nervom","IV. hlavovým nervom","VI. hlavovým nervom","VII. hlavovým nervom"],correct:3},
+  {id:394,cat:"Morfológia",q:"Musculus orbicularis oculi je inervovaný (typ innervation)",opts:["vegetatívne","senzoricky","senzitívne","motoricky"],correct:3},
+  {id:395,cat:"Morfológia",q:"NN. supraorbitalis et infraorbitalis sú vetvy",opts:["III. hlavového nervu","V. hlavového nervu","VII. hlavového nervu","VIII. hlavového nervu"],correct:1},
+  {id:396,cat:"Morfológia",q:"N. oculomotorius je nerv s vláknami",opts:["motorickými","senzitívnymi","motorickými a parasympatickými","senzitívnymi a parasympatickými"],correct:2},
+  {id:397,cat:"Morfológia",q:"Slzná žľaza je lokalizovaná",opts:["v hrote orbity","pod horným šikmým svalom","temporálne tesne za vchodom orbity","nazálne dole v orbite"],correct:2},
+  {id:398,cat:"Morfológia",q:"Slzný film sa skladá z",opts:["2 vrstie","3 vrstiev","4 vrstiev","5 vrstiev"],correct:1},
+  {id:399,cat:"Morfológia",q:"Medzi vrstvy slzného filmu nepatrí",opts:["tuková","vodná","albumínová","mucínová"],correct:2},
+  {id:400,cat:"Morfológia",q:"Ductus nasolacrimalis vyúsťuje do",opts:["horného priechodu nosa","dolného priechodu nosa","nosohltana","hrtana"],correct:1},
+  {id:401,cat:"Morfológia",q:"Rohovka má",opts:["3 vrstvy","4 vrstvy","5 vrstiev","6 vrstiev"],correct:2},
+  {id:402,cat:"Morfológia",q:"Do uveálneho systému zaraďujeme",opts:["dúhovku","riasnaté teleso","cievovku","všetko vyššie uvedené (a+b+c)"],correct:3},
+  {id:403,cat:"Morfológia",q:"Tyčinky sa nachádzajú najmä",opts:["na strednej a ďalekej periférii sietnice","vo foveola centralis","v slepej škvrne","nič z vyššie uvedeného"],correct:0},
+  {id:404,cat:"Morfológia",q:"Čapíky sa nachádzajú najmä",opts:["na strednej a ďalekej periférii sietnice","vo foveola centralis","v slepej škvrne","nič z vyššie uvedeného"],correct:1},
+  {id:405,cat:"Morfológia",q:"Sietnica má",opts:["8 vrstiev","9 vrstiev","10 vrstiev","11 vrstiev"],correct:2},
+  {id:406,cat:"Morfológia",q:"Sklovec vypĺňa",opts:["prednú očnú komoru","zadnú očnú komoru","priestor medzi šošovkou a sietnicou","nič z uvedeného"],correct:2},
+  {id:407,cat:"Morfológia",q:"Sklovec obsahuje",opts:["30 – 40 % vody","55 – 65 % vody","70 – 80 % vody","98 – 99 % vody"],correct:3},
+  {id:408,cat:"Morfológia",q:"Hmotnosť šošovky vekom",opts:["narastá","klesá","nemení sa","nič z uvedeného"],correct:0},
+  {id:409,cat:"Morfológia",q:"Objem šošovky vekom",opts:["narastá","klesá","nemení sa","nič z uvedeného"],correct:0},
+  {id:410,cat:"Morfológia",q:"Terč zrakového nervu",opts:["je miesto výstupu nervových vlákien z oka","neobsahuje svetlocitlivé elementy","nachádza sa nazálne od makuly","šetko vyššie uvedené (a+b+c)"],correct:3},
+  {id:411,cat:"Morfológia",q:"Zorné pole má temporálne rozsah",opts:["90°","60°","55°","65°"],correct:0},
+  {id:412,cat:"Morfológia",q:"Zorné pole má nazálne rozsah",opts:["90°","60°","55°","65°"],correct:1},
+  {id:413,cat:"Morfológia",q:"Zorné pole má hore rozsah",opts:["90°","60°","55°","65°"],correct:1},
+  {id:414,cat:"Morfológia",q:"Zorné pole má dole rozsah",opts:["90°","60°","55°","70°"],correct:3},
+  {id:415,cat:"Morfológia",q:"Amaurosis je",opts:["slepota","tupozrakosť","slabozrakosť","typ stereoskopického videnia"],correct:0},
+  {id:416,cat:"Morfológia",q:"Deuteranomália je porucha vnímania odtieňov",opts:["zelenej farby","červenej farby","modrej farby","šedej farby"],correct:0},
+  {id:417,cat:"Morfológia",q:"Deuteranopia je neschopnosť vnímať",opts:["zelenú farbu","červenú farbu","modrú farbu","šedú farbu"],correct:0},
+  {id:418,cat:"Morfológia",q:"Protanomália je porucha vnímania odtieňov",opts:["zelenej farby","červenej farby","modrej farby","šedej farby"],correct:0},
+  {id:419,cat:"Morfológia",q:"Protanopia je neschopnosť vnímať",opts:["zelenú farbu","červenú farbu","modrú farbu","šedú farbu"],correct:1},
+  {id:420,cat:"Morfológia",q:"Tritanomália je porucha vnímania odtieňov",opts:["zelenej farby","červenej farby","modrej farby","šedej farby"],correct:2},
+  {id:421,cat:"Morfológia",q:"Tritanopia je neschopnosť vnímať",opts:["zelenú farbu","červenú farbu","modrú farbu","šedú farbu"],correct:2},
+  {id:422,cat:"Morfológia",q:"Dichromázia je stav pri ktorom sú vnímané",opts:["3 základné farby","2 základné farby","1 základná farba","žiadna farba len odtiene sivej"],correct:1},
+  {id:423,cat:"Morfológia",q:"Hemeralopia je",opts:["absencia čapíkov","špecifická porucha farebného videnia","výpad v zornom poli","šeroslepota"],correct:3},
+  {id:424,cat:"Morfológia",q:"Skotopické videnie je videnie",opts:["za šera","za denného svetla","pri úplnej tme","po osvetlení alebo oslnení"],correct:0},
+  {id:425,cat:"Morfológia",q:"Fotopické videnie je videnie",opts:["za šera","za denného svetla","pri úplnej tme","po osvetlení alebo oslnení"],correct:1},
+  {id:426,cat:"Morfológia",q:"Fissura calcarina sa nachádza v",opts:["spánkovom laloku","čelovom laloku","záhlavovom laloku","temennom laloku"],correct:2},
+  {id:427,cat:"Morfológia",q:"Brodmanova area 17, 18 a 19 sa nachádza v",opts:["spánkovom laloku","čelovom laloku","záhlavovom laloku","temennom laloku"],correct:2},
+  {id:428,cat:"Morfológia",q:"Medzi základné funkcie orgánu zraku nepatrí",opts:["centrálna ostrosť zraku","periférne videnie","farebné videnie","reakcia zreníc na svetlo"],correct:3},
+  {id:429,cat:"Morfológia",q:"Porucha farbocitu",opts:["je častejšia u žien ako u mužov","je častejšia u mužov ako u žien","sú prevažne získané","vznikajú pri poruche metabolizmu tyčiniek"],correct:1},
+  {id:430,cat:"Morfológia",q:"Rodopsín",opts:["je pigment nachádzajúci sa vo fotoreceptoroch","pri dopade svetla sa rozkladá na retinal a opsín","v tme sa resyntetizuje","všetky vyššie uvedené (a+b+c)"],correct:3},
+  // === OPTIKA ===
+  {id:431,cat:"Optika",q:"Šošovka má optickú mohutnosť jednej dioptrie ak láme lúče do ohniska vzdialeného",opts:["1 cm","10 cm","100 cm","1000 cm"],correct:2},
+  {id:432,cat:"Optika",q:"Medzi optickou mohutnosťou šošovky a ohniskovou vzdialenosťou je",opts:["nepriama úmera","priama úmera","aritmetická postupnosť","geometrická postupnosť"],correct:0},
+  {id:433,cat:"Optika",q:"Šošovka o sile +10 D má ohnisko vo vzdialenosti",opts:["1 cm","10 cm","100 cm","1000 cm"],correct:1},
+  {id:434,cat:"Optika",q:"Spojka posúva obraz v oku smerom",opts:["dopredu","hore a dopredu","neposúva","dozadu"],correct:0},
+  {id:435,cat:"Optika",q:"Rozptylka posúva obraz v oku smerom",opts:["dopredu","hore a dopredu","neposúva","dozadu"],correct:3},
+  {id:436,cat:"Optika",q:"Na korekciu myopie sa používajú",opts:["cylindrické sklá","rozptylky","spojky","plan sklo alebo prizma"],correct:1},
+  {id:437,cat:"Optika",q:"Na korekciu hyperopie sa používajú",opts:["cylindrické sklá","rozptylky","spojky","plan sklo alebo prizma"],correct:2},
+  {id:438,cat:"Optika",q:"Na korekciu astigmatizmu sa používajú",opts:["cylindrické sklá","rozptylky","spojky","plan sklo alebo prizma"],correct:0},
+  {id:439,cat:"Optika",q:"Optická mohutnosť optických prostredí oka u novorodenca je približne",opts:["+40 D","+60 D","+80 D","+90 D"],correct:2},
+  {id:440,cat:"Optika",q:"Optická mohutnosť optických prostredí oka u dospelého je približne",opts:["+40 D","+60 D","+80 D","+90 D"],correct:1},
+  {id:441,cat:"Optika",q:"Optická mohutnosť rohovky je okolo",opts:["+20 D","+43 D","+19 D","+60 D"],correct:1},
+  {id:442,cat:"Optika",q:"Optická mohutnosť šošovky je",opts:["+20 D","+43 D","+19 D","+60 D"],correct:0},
+  {id:443,cat:"Optika",q:"Pri čítaní textu knihy sa akomodačným dejom zvýši optická mohutnosť šošovky o",opts:["+4 D","+10 D","+19 D","Nezvýši sa"],correct:0},
+  {id:444,cat:"Optika",q:"Fotochromatické sklo je okuliarové sklo ktoré",opts:["stmavne na slnku","má 2 fokusy","má 3 fokusy","je odľahčené"],correct:0},
+  {id:445,cat:"Optika",q:"Bifokálne sklo je okuliarové sklo ktoré",opts:["stmavne na slnku","má 2 fokusy","má 3 fokusy","je odľahčené"],correct:1},
+  // === OFTALMOONKOLÓGIA ===
+  {id:446,cat:"Oftalmoonkológia",q:"Najčastejšie sa vyskytujúci vnútroočný nádor u dospelých je",opts:["bazocelulárny karcinóm","malígny melanóm","spinocelulárny karcinóm","všetky vyššie uvedené možnosti"],correct:1},
+  {id:447,cat:"Oftalmoonkológia",q:"Najčastejšie sa vyskytujúci vnútroočný nádor u detí je",opts:["spinocelulárny karcinóm","bazocelulárny karcinóm","retinoblastóm","rhabdomyosarkóm"],correct:2},
+  {id:448,cat:"Oftalmoonkológia",q:"Najčastejšie sa vyskytujúci malígny nádor mihalníc je",opts:["malígny melanóm","bazocelulárny karcinóm","spinocelulárny karcinóm","adenokarcinóm"],correct:1},
+  {id:449,cat:"Oftalmoonkológia",q:"Fluoroangiografické vyšetrenie sietnice indikujeme pri zistení",opts:["melanómu vychádajúceho z corpus ciliare","melanómu vychádzajúceho zo sklovca","pigmentového ložiska na zadnom póle oka","pigmentového ložiska v dúhovke"],correct:2},
+  {id:450,cat:"Oftalmoonkológia",q:"Fluoroangiografické vyšetrenie predného segmentu indikujeme",opts:["pri náleze nádorového ložiska v oblasti macula lutea","pri náleze nádorového ložiska na dúhovke","pri podozrení na nádor v oblasti celého zadného pólu oka","pri podozrení na nádor v oblasti mihalníc"],correct:1},
+  {id:451,cat:"Oftalmoonkológia",q:"Malígny melanóm uvey najčastejšie vychádza z",opts:["oblasti dúhovky","oblasti corpus ciliare","oblasti choroidey","zo sietnice"],correct:2},
+  {id:452,cat:"Oftalmoonkológia",q:"Ultrazvukové vyšetrenie oka v A aj B-mode indikujme",opts:["pri každom podozrení na spojovkový nádor","pri každom podozrení na nádor v oblasti mihalnice","pri každom podozrení na nádor v oblasti zrakového nervu","pri kažom podozrení na vnútroočný nádor"],correct:3},
+  {id:453,cat:"Oftalmoonkológia",q:"Ultrazvukové vyšerenie očnice doplnené aj dopplerovskom sonografiou indikujeme",opts:["pri dlhodobom sledovaní pigmentovej lézie na zadnom póle oka","pri dlhodobom sledovaní možných nádorových zmien v oblasti predného segmentu oka","pri podozrení na malígny melanóm choroidey v štádiu T4","pri podozrení na malíny melanóm choroidey v štádiu T1"],correct:2},
+  {id:454,cat:"Oftalmoonkológia",q:"Bazocelulárny karcinóm vnútorného kútika a mihalníc",opts:["metastázuje do pečene","nikdy neprerastá do očnice","po zistení tohoto typu nádoru pacienta stačí len dlhodobo pozorovať","primárna liečba je chirurgická"],correct:2},
+  {id:455,cat:"Oftalmoonkológia",q:"Pri zistení tretieho štádia malígneho melanómu choroidey je indikovaná",opts:["chemoterapia","enukleácia očnej gule","exenterácia očnice","laserová liečba"],correct:1},
+  {id:456,cat:"Oftalmoonkológia",q:"Ak indikujeme enukleáciu pre vnútroočný nádor",opts:["pacient môže dostať v budúcnosti ešte umelú vnútroočnú šošovku na tom oku","pacient bude trvalo nosiť individuálnu protézku","pacient dostane na obe oči multifokálne okuliare","všetky vyššie uvedené možnosti"],correct:1},
+  {id:457,cat:"Oftalmoonkológia",q:"Na mihalniciach sa môžu vyskytnúť tieto vysokomalígne nádory",opts:["névocelulárny melanocytový névus","bazocelulárny papilóm","karcinómy bazocelulárne i spinocelulárne aj karcinóm Meibomovej žľazy","karcinómy bazocelulárne i spinocelulárne aj karcinóm Meibomovej žľazy aj akantolytický akantóm"],correct:2},
+  {id:458,cat:"Oftalmoonkológia",q:"Najčastejšie sa indikujme CT očnice pri podozrení na",opts:["šírenie nádorové procesu do prednej očnej komory","šírenie nádorového procesu extraokulárne","šírenie nádorového ložiska do dutiny sklovca","šírenie nádorového procesu do sietnice"],correct:1},
+  {id:459,cat:"Oftalmoonkológia",q:"Bazocelulárny karcinóm vychádza",opts:["z uvey","z kože mihalníc","zo sietnice","zo slznej žľazy"],correct:1},
+  {id:460,cat:"Oftalmoonkológia",q:"Adenóm slznej žľazy diagnostikujeme",opts:["fluoroangiografickým vyšetrením oka","pomocou CT vyšetrenia","diafanoskopicky","skiaskopiou"],correct:1},
+  {id:461,cat:"Oftalmoonkológia",q:"Exenteráciu očnice indikujeme pre",opts:["malígny melanóm v štádiu T2","malígny melanóm v štádiu T3","malígny melanóm v štádiu T1","malígny melanóm v štádiu T4"],correct:3},
+  {id:462,cat:"Oftalmoonkológia",q:"Vnútroočné nádory nikdy nevychádzajú zo",opts:["dúhovky, corpus ciliare a choroidey","sietnice","šošovky a sklovca","oblasti terča zrakového nervu"],correct:2},
+  {id:463,cat:"Oftalmoonkológia",q:"Malígny melanóm na spojovke je veľmi",opts:["častý sa vyskytujúci nádor","nikdy sa nevyskytuje","po zistení tohoto typu nádoru pacienta stačí len dlhodobo pozorovať","primárna liečba je chirurgická"],correct:3},
+  {id:464,cat:"Oftalmoonkológia",q:"Pri zistení druhého štádia malígneho melanómu choroidey je indikovaná",opts:["chemoterapia","rádiochirurgická liečba","exenterácia očnice","laserová liečba"],correct:3},
+  {id:465,cat:"Oftalmoonkológia",q:"Malígny melanóm choroidey sa vyskytuje v populácii",opts:["asi 1 prípad na 100 000 obyvateľov","viac prípadov ročne ako výskyt karcinómu prsníka v populácii","viac prípadov ako 100 na 100 000 obyvateľov ročne","viac ako 1000 prípadov na 100 000 obyvateľov ročne"],correct:0},
+  {id:466,cat:"Oftalmoonkológia",q:"Liečba bazaliómu vnútorného kútika a dolnej mihalnice",opts:["v prvej fáze sa robí len kryokoagulácia","nikdy sa chirurgicky radikálne nerieši","široká chirurgická excízia do zdravého tkaniva je základom úspešnej iečby","základom lokálnej liečby sú prostaglandíny"],correct:2},
+  {id:467,cat:"Oftalmoonkológia",q:"Zistenie pokročilého štádia melanómu choroidey",opts:["zvyšuje mortalitu v sledovanom súbore","znižuje mortalitu v sledovanom súbore","prežívanie pacientov sa nehodnotí","metastázy sa vyskytujú len v počiatočných štádiach"],correct:0},
+  {id:468,cat:"Oftalmoonkológia",q:"Pri sledovaní prežívania pacientov s malígnym melanómom zadnej uvey po radikálnej alebo rádiochirurgickej liečbe",opts:["zisťujeme úmrtnosť do 5 rokov od liečby u 10% pacientov","zisťujeme úmrtnosť do 5 rokov od liečby u 90% pacientov","zisťujeme úmrtnosť do 5 rokov od liečby u 20% pacientov","zisťujeme úmrtnosť do 5 rokov od liečby u 40% pacientov"],correct:3},
+  {id:469,cat:"Oftalmoonkológia",q:"Pri zistení retinoblastómu u dieťaťa je indikovaná",opts:["chemoterapia","v každom prípade enukleácia","v každom prípade exenterácia očnice","iba laserová liečba"],correct:1},
+  {id:470,cat:"Oftalmoonkológia",q:"Ktorý z týchto nádorov vyžaduje trvalú dispenzarizáciu pacienta",opts:["Keratolytický keratoakanthóm","veruca seborhoica","primárna akvirovaná melanóza","bazalióm"],correct:3},
+  {id:471,cat:"Oftalmoonkológia",q:"Pri zistení pigmentovaného ložiska na zadnom póle oka u ktorého predpokladáme premenu na malígny melanóm bude pri vyšetrení perimetrom",opts:["defekt v zornom poli v nazálne hore","defekt v zornom poli nazálne dolu","nebude prítomný žiadny skotóm","defekt bude korešpondovať s miestom lokalizácie ložiska"],correct:2},
+  {id:472,cat:"Oftalmoonkológia",q:"Pri zistení sekundárneho odlúpeia sietnice musíme urobiť",opts:["ultrazvukové vyšetrenie","perimeter","skiaskopiu","aplanačnú tonometriu"],correct:1},
+  {id:473,cat:"Oftalmoonkológia",q:"Pri nepriehľadných optických médiách u pacienta indikujeme vyšetrenie",opts:["fluoroangiografia sietnice","keratometria","optická koherenčná tomografia","ultrazvukové vyšetrenie"],correct:3},
+  {id:474,cat:"Oftalmoonkológia",q:"Vnútroočný nádor môže dosiahnuť objem vo vnútri oka",opts:["viac ako 1 cm³ ale menej ako 3 cm³","viac ako 10 cm³","viac ako 12 cm³","viac ako 15cm³"],correct:0},
+  {id:475,cat:"Oftalmoonkológia",q:"Pri podozrení na prerastanie bazocelulárneho karcinómu do očnice",opts:["indikujeme CT vyšetrenie očnice","neindikujeme probatórnu excíziu","zisťujeme prítomnosť metastáz","vyšetrujeme terč zrakového nervu Heidelbergským retinálnym tomografom"],correct:0},
+  {id:476,cat:"Oftalmoonkológia",q:"Ak pacient nemá iné ochorenia pri zistení pigmentovaného ložiska na zadnom póle oka charakteru névu bez elevácie, u ktorého nepredpokladáme premenu na malígny melanóm bude pri vyšetrení perimetrom",opts:["defekt v zornom poli v nazálne hore","defekt v zornom poli nazálne dolu","nebude prítomný žiadny patologický defekt zorného poľa","defekt bude korešpondovať s miestom lokalizácie makuly"],correct:2},
+  // === VARIA ===
+  {id:477,cat:"Varia",q:"Pri výskyte pásového oparu na oku je postihnutá",opts:["prvá vetva trojklanného nervu","tretia vetva trojklanného nervu","druhá vetva trojklanného nervu","piata vetva trojklanného nervu"],correct:0},
+  {id:478,cat:"Varia",q:"Operácia katarakty sa vykonáva",opts:["v celkovej anestéze","bez anestézy","najčastejšie v lokálnej anestéze","v celkovej anestéze po prechádzajúcom aplikovaní retrobulbárnej anestézy"],correct:2},
+  {id:479,cat:"Varia",q:"Pacient s astigmatizmom sa sťažuje na",opts:["Výpadok zorného poľa v centre","Výpadok zorného poľa na periférii","Nepozoruje žiadne ťažkosti","Hmlisté neostré videnie a deformácie predmetov"],correct:3},
+  {id:480,cat:"Varia",q:"Bolesť migrenózneho charakteru môže byť vyvolaná",opts:["astigmatizmom","konjunktivitídou","suffúziou spojovky","kolobómom dúhovky"],correct:0},
+  {id:481,cat:"Varia",q:"Zmenu hrúbky šošovky realizuje pri akomodácii",opts:["Musculus orbicularis","M. Ciliaris so svojou prstencovou časťou a radiálnymi vláknami","M. Tarsalis","M. Levator palp. Superior"],correct:1},
+  {id:482,cat:"Varia",q:"Zpri akomodácii dochádza čiastočne aj k",opts:["splytčeniu prednej očnej komory","prehĺbeniu prednej očnej komory","vzniku hyfémy v prednej očnej komore","vzniku hypopya v prednej očnej komore"],correct:0},
+  {id:483,cat:"Varia",q:"Údaj pacienta uvádzaný pod pojmom \"červené oko\" môže charakterizovaťj",opts:["relatívne nesignifikantné podráždenie oka a pomocných orgánov","alergická reakcia","vážny stav, ohrozujúci zrak pacienta","všetko vyššie uvedené"],correct:3},
+  {id:484,cat:"Varia",q:"Zmiešaná hyperémia tzv. zmiešaná injekcia je",opts:["kombinácia povrchovej a hĺbkovej reakcie cievneho systému","odpoveď na zápalové procesy v rohovke","odpoveď na zápalové procesy v hlbších štruktúrach oka","všetko vyššie uvedené"],correct:1},
+  {id:485,cat:"Varia",q:"V diferenciálnej diagnostike pri oddiferencovaní povrchovej a hlbokej injekcie pri tzv. \"červenom oku\" použijeme",opts:["adrenalínovú skúšku","Amslerov test","atropínovú skúšku","skúšku astigmatizmu"],correct:0},
+  {id:486,cat:"Varia",q:"Bolesť patrí medzi vážne symptómy a z hľadiska oftalmológie zisťujeme",opts:["lokalizáciu a charakter bolesti","Intenzitu a manifestáciu bolesti","Bolesť sa v oftalmológii nevyskytuje","Lokalizáiu, charakter, intenzitu a manifestáciu"],correct:3},
+  {id:487,cat:"Varia",q:"Povrchová injekcia – hyperémia súvisí",opts:["s rozšírením spojovkových ciev","s rozšírením choroidálnych ciev","s rozšírením sietnicových vén","s rozšírením sietnicových artérií"],correct:0},
+  {id:488,cat:"Varia",q:"Pre flyktenulózny zápal spojoviek platí",opts:["vznikne uzlík aj na sietnici","etiológia je alergická","charakteristický uzlík vzniká v prednej komore","charakteristický uzlík vzniká v zadnej komore"],correct:1},
+  {id:489,cat:"Varia",q:"Alergická konjunktivitída sa prejavuje",opts:["intenzívnym pocitom bolesti","intenzívnym pocitom svrbenia a slzenia","intenzívnym pocitom pichania a cudzieho telesa","všetko vyššie uvedené"],correct:1},
+  {id:490,cat:"Varia",q:"Alergickú konjunktivitídu liečime",opts:["chirurgickým odstránením pablán","naložením amniovej membrány","adstringenciami, vazokonstrikciami","opakovane expozíciou suponovaného alergénu"],correct:2},
+  {id:491,cat:"Varia",q:"Difúzna chorioretinitída postihuje",opts:["celú uveu","choroideu plošne","tunica fibrosa bulbi","len rohovku – cornea"],correct:1},
+  {id:492,cat:"Varia",q:"Chorioretinitídy prebiehajú",opts:["chronicky","chorobný proces trvá niekoľko minút","chorobný proces trvá niekoľko sekúnd","chorobný proces trvá niekoľko dní"],correct:0},
+  {id:493,cat:"Varia",q:"Endoftalmitída je postihnutie",opts:["fibrózneho obalu očnej gule zápalovým procesom","strednej a vnútornej vrstvy očnej gule zápalovým procesom","postihuje len rohovku","postihuje len šošovku"],correct:1},
+  {id:494,cat:"Varia",q:"Musculus sphincter pupillae je",opts:["inervovaný cholinergným parasympatikovým nervovým systémom","inervovaný N.VII","inervovaný N.IV","inervovaný cholinergným sympatikom"],correct:0},
+  {id:495,cat:"Varia",q:"Jednostranná mydriáza môže súvisieť s",opts:["dráždením m. tarsalis","dráždením krčného sympatika","dráždením m. orbicularis","dráždením priamym bodovým svetlom"],correct:1},
+  {id:496,cat:"Varia",q:"Mydriáza s nereagujúcou zrenicou",opts:["vznikne v dôsledku aplikácie krátkodobého mydriatika","vznikne v dôsledku aplikácie krátkodobého miotika","medzi etiologické faktory zaraďujeme chronické zápaly spojoviek","medzi etiologické faktory zaraďujeme rôzne intoxikácie"],correct:3},
+  {id:497,cat:"Varia",q:"Keratoplastika je operačná metóda, pri ktorej",opts:["laserom korigujeme povrch rohovky","laserom odstraňujeme jazvy na rohovke","transplantujeme rohovku","posúvame spojovku na opvrch rohovky"],correct:2},
+  {id:498,cat:"Varia",q:"Vitreoretinálnu operáciu indikujeme",opts:["hneď po úraze na prednom segmente oka","bezprostredne po úraze v oblasti očnice","pri odlúpení sietnice","zistení edému na terči zrakového nervu"],correct:2},
+  {id:499,cat:"Varia",q:"Pri transplantácii v oftalmológii môžeme",opts:["nahradiť pacientovi rohovku alotransplantátom","v rámci oftalmológie sa nedá transplantovať žiadne tkanivo","nahradiť sietnicu od darcu","nahradiť šošovku od darcu"],correct:0},
+  {id:500,cat:"Varia",q:"Primárna zraková dráha sa začína",opts:["v sietnici – tyčinkami a čapíkmi","v sietnici – dendritmi gangliových buniek","v sietnici – neuritmi gangliových buniek","v sietnici – neuritmi bipolárnych buniek"],correct:0},
+];
+
+
+// ── USERS ──
+var USERS = {Nina:'Nina', Vika:'Vika', Vanes:'Vanes'};
+var curUser = null;
+var selName = null;
+
+// ── DOM READY ──
+document.addEventListener('DOMContentLoaded', function() {
+  // pill buttons
+  document.getElementById('pNina').addEventListener('click', function(){ pickUser('Nina'); });
+  document.getElementById('pVika').addEventListener('click', function(){ pickUser('Vika'); });
+  document.getElementById('pVanes').addEventListener('click', function(){ pickUser('Vanes'); });
+
+  // login
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  document.getElementById('pinInput').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+  // logout
+  document.getElementById('logoutBtn').addEventListener('click', doLogout);
+
+  // tabs
+  document.getElementById('tabCards').addEventListener('click', function(){ switchTab('cards'); });
+  document.getElementById('tabSearch').addEventListener('click', function(){ switchTab('search'); });
+  document.getElementById('tabList').addEventListener('click', function(){ switchTab('list'); });
+
+  // toolbar
+  document.getElementById('bSeq').addEventListener('click', function(){ setOrder('seq'); });
+  document.getElementById('bShu').addEventListener('click', function(){ setOrder('shu'); });
+  document.getElementById('bAll').addEventListener('click', function(){ setMode('all'); });
+  document.getElementById('bWrg').addEventListener('click', function(){ setMode('wrg'); });
+  document.getElementById('bMix').addEventListener('click', function(){ setMode('mix'); });
+  document.getElementById('bReset').addEventListener('click', doReset);
+  document.getElementById('bSum').addEventListener('click', showSummary);
+  document.getElementById('catSel').addEventListener('change', function(){ setCat(this.value); });
+
+  // search
+  document.getElementById('searchInput').addEventListener('input', doSearch);
+});
+
+// ── AUTH ──
+function pickUser(name) {
+  selName = name;
+  var btns = document.querySelectorAll('#pillRow button');
+  for (var i=0; i<btns.length; i++) btns[i].classList.remove('sel');
+  document.getElementById('p'+name).classList.add('sel');
+  document.getElementById('pinInput').focus();
+}
+
+function doLogin() {
+  if (!selName) { showErr('Vyber meno'); return; }
+  var pin = document.getElementById('pinInput').value.trim();
+  if (!pin) { showErr('Zadaj heslo'); return; }
+  if (USERS[selName] !== pin) { showErr('Nespravne heslo'); return; }
+  curUser = selName;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  document.getElementById('uav').textContent = curUser[0];
+  document.getElementById('uname').textContent = curUser;
+  loadData();
+  buildCatSel();
+  buildQ();
+  renderCard();
+}
+
+function showErr(m) {
+  var el = document.getElementById('lErr');
+  el.textContent = m;
+  setTimeout(function(){ el.textContent=''; }, 2000);
+}
+
+function doLogout() {
+  if (!confirm('Odhlasit sa?')) return;
+  save();
+  curUser = null; selName = null;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('pinInput').value = '';
+  var btns = document.querySelectorAll('#pillRow button');
+  for (var i=0; i<btns.length; i++) btns[i].classList.remove('sel');
+}
+
+// ── STORAGE ──
+function skey() { return 'oftalmo3_' + curUser; }
+
+function loadData() {
+  wrongSet = {}; nOk=0; nWr=0; nAns=0;
+  try {
+    var raw = localStorage.getItem(skey());
+    if (raw) {
+      var d = JSON.parse(raw);
+      wrongSet = d.w || {};
+      nOk = d.ok || 0;
+      nWr = d.wr || 0;
+      nAns = d.ans || 0;
+    }
+  } catch(e) {}
+  updBadge();
+}
+
+function save() {
+  if (!curUser) return;
+  try {
+    localStorage.setItem(skey(), JSON.stringify({w:wrongSet,ok:nOk,wr:nWr,ans:nAns}));
+    showToast();
+  } catch(e) {}
+}
+
+function showToast() {
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.classList.remove('show'); }, 1200);
+}
+
+// ── STATE ──
+var wrongSet = {};
+var nOk=0, nWr=0, nAns=0;
+var order='seq', mode='all', cat='all';
+var queue=[], cur=0, answ=false;
+var activeTab='cards';
+
+// ── TABS ──
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById('tabCards').classList.toggle('on', tab==='cards');
+  document.getElementById('tabSearch').classList.toggle('on', tab==='search');
+  document.getElementById('tabList').classList.toggle('on', tab==='list');
+  document.getElementById('toolbar').style.display = (tab==='cards') ? 'flex' : 'none';
+  document.getElementById('progBar').style.display = (tab==='cards') ? 'block' : 'none';
+  document.getElementById('searchBar').style.display = (tab==='search') ? 'flex' : 'none';
+  document.getElementById('cardView').style.display = (tab==='cards') ? 'flex' : 'none';
+  document.getElementById('listView').style.display = (tab==='list' || tab==='search') ? 'flex' : 'none';
+  if (tab==='list') {
+    renderList(RAW_QUESTIONS);
+    document.getElementById('listView').style.flexDirection = 'column';
+  }
+  if (tab==='search') {
+    document.getElementById('searchInput').focus();
+    doSearch();
+    document.getElementById('listView').style.flexDirection = 'column';
+  }
+}
+
+// ── SEARCH ──
+function doSearch() {
+  var term = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!term) { renderList([]); return; }
+  var num = parseInt(term);
+  var res = [];
+  for (var i=0; i<RAW_QUESTIONS.length; i++) {
+    var q = RAW_QUESTIONS[i];
+    if (!isNaN(num) && q.id === num) { res.push(q); continue; }
+    if (q.q.toLowerCase().indexOf(term) >= 0) { res.push(q); continue; }
+    for (var j=0; j<q.opts.length; j++) {
+      if (q.opts[j].toLowerCase().indexOf(term) >= 0) { res.push(q); break; }
+    }
+  }
+  renderList(res);
+}
+
+// ── LIST ──
+function renderList(qs) {
+  var el = document.getElementById('listInner');
+  if (!qs.length) {
+    el.innerHTML = '<div class="empty"><h3>Ziadne vysledky</h3><p>Skus iny vyhladavaci vyraz.</p></div>';
+    return;
+  }
+  var L = ['a','b','c','d'];
+  var html = '';
+  for (var i=0; i<qs.length; i++) {
+    var q = qs[i];
+    html += '<div class="list-item">';
+    html += '<div class="list-meta"><span class="list-num">#'+q.id+'</span><span class="list-cat">'+q.cat+'</span></div>';
+    html += '<div class="list-q">'+q.q+'</div>';
+    html += '<div class="list-opts">';
+    for (var j=0; j<q.opts.length; j++) {
+      var isCor = (j===q.correct);
+      html += '<div class="list-opt'+(isCor?' cor':'')+'"><span class="olbl">'+L[j]+')</span><span>'+q.opts[j]+'</span></div>';
+    }
+    html += '</div></div>';
+  }
+  el.innerHTML = html;
+}
+
+// ── QUEUE ──
+function buildCatSel() {
+  var cats = [];
+  for (var i=0; i<RAW_QUESTIONS.length; i++) {
+    if (cats.indexOf(RAW_QUESTIONS[i].cat) === -1) cats.push(RAW_QUESTIONS[i].cat);
+  }
+  var sel = document.getElementById('catSel');
+  while(sel.options.length > 1) sel.remove(1);
+  for (var j=0; j<cats.length; j++) {
+    var o = document.createElement('option');
+    o.value = cats[j]; o.textContent = cats[j];
+    sel.appendChild(o);
+  }
+}
+
+function buildQ() {
+  var pool = [];
+  for (var i=0; i<RAW_QUESTIONS.length; i++) {
+    if (cat==='all' || RAW_QUESTIONS[i].cat===cat) pool.push(RAW_QUESTIONS[i]);
+  }
+  if (mode==='wrg') {
+    var wp=[];
+    for (var i=0; i<pool.length; i++) { if(wrongSet[pool[i].id]) wp.push(pool[i]); }
+    if (wp.length) pool=wp;
+  } else if (mode==='mix') {
+    var mx=[];
+    for (var i=0; i<pool.length; i++) {
+      mx.push(pool[i]);
+      if (wrongSet[pool[i].id]) { mx.push(pool[i]); mx.push(pool[i]); }
+    }
+    pool=mx;
+  }
+  if (order==='shu') {
+    for (var i=pool.length-1; i>0; i--) {
+      var j=Math.floor(Math.random()*(i+1));
+      var tmp=pool[i]; pool[i]=pool[j]; pool[j]=tmp;
+    }
+  }
+  queue=pool; cur=0; answ=false;
+}
+
+// ── RENDER CARD ──
+var L = ['a','b','c','d'];
+
+function renderCard() {
+  updStats();
+  if (!queue.length) {
+    document.getElementById('card').innerHTML = '<div style="text-align:center;padding:36px;color:var(--mu)">Ziadne otazky pre tento vyber.</div>';
+    document.getElementById('nav').innerHTML = '';
+    return;
+  }
+  if (cur >= queue.length) { showSummary(); return; }
+
+  var q = queue[cur];
+  var html = '<div class="cmeta"><span class="cnum">Otazka '+(cur+1)+'/'+queue.length+' &middot; #'+q.id+'</span><span class="ccat">'+q.cat+'</span></div>';
+  html += '<div class="cq">'+q.q+'</div>';
+  html += '<div class="opts" id="optsDiv">';
+  for (var i=0; i<q.opts.length; i++) {
+    html += '<button data-idx="'+i+'"><span class="olbl">'+L[i]+')</span><span>'+q.opts[i]+'</span></button>';
+  }
+  html += '</div><div id="res"></div>';
+  document.getElementById('card').innerHTML = html;
+
+  // attach listeners to option buttons
+  var optBtns = document.querySelectorAll('#optsDiv button');
+  for (var i=0; i<optBtns.length; i++) {
+    (function(btn, idx){ btn.addEventListener('click', function(){ pick(idx); }); })(optBtns[i], i);
+  }
+
+  renderNav();
+  document.getElementById('progf').style.width = Math.round(cur/queue.length*100)+'%';
+}
+
+function pick(chosen) {
+  if (answ) return;
+  answ = true;
+  var q = queue[cur];
+  var cor = q.correct;
+  var optBtns = document.querySelectorAll('#optsDiv button');
+  for (var i=0; i<optBtns.length; i++) {
+    optBtns[i].classList.add('rev');
+    if (i===cor) optBtns[i].classList.add('cor');
+    else if (i===chosen) optBtns[i].classList.add('wrg');
+    else optBtns[i].classList.add('dim');
+  }
+  var ok = (chosen===cor);
+  nAns++;
+  if (ok) { nOk++; delete wrongSet[q.id]; }
+  else { nWr++; wrongSet[q.id]=true; }
+  updBadge();
+  save();
+  document.getElementById('res').innerHTML = ok
+    ? '<div class="rbadge ok">&#10003; Spravne!</div>'
+    : '<div class="rbadge nok">&#10007; Nespravne &ndash; spravna odpoved: <strong>'+L[cor]+') '+q.opts[cor]+'</strong></div>';
+  renderNav();
+  updStats();
+}
+
+function renderNav() {
+  var html = '';
+  if (cur>0) html += '<button id="nPrev" class="btn ghost">&#8592; Spat</button>';
+  if (answ) {
+    if (cur<queue.length-1) html += '<button id="nNext" class="btn on">Dalsi &#8594;</button>';
+    else html += '<button id="nSum" class="btn" style="border-color:var(--gn);color:var(--gn)">&#128202; Vysledky</button>';
+  } else {
+    html += '<button class="btn ghost" style="opacity:.35;pointer-events:none">Vyber odpoved</button>';
+  }
+  document.getElementById('nav').innerHTML = html;
+  var p=document.getElementById('nPrev'), n=document.getElementById('nNext'), s=document.getElementById('nSum');
+  if(p) p.addEventListener('click', function(){ cur--; answ=false; renderCard(); });
+  if(n) n.addEventListener('click', function(){ cur++; answ=false; renderCard(); });
+  if(s) s.addEventListener('click', showSummary);
+}
+
+function updStats() {
+  document.getElementById('sTot').textContent = Math.min(cur+(answ?1:0),queue.length)+'/'+queue.length;
+  document.getElementById('sOk').textContent = nOk+' spr.';
+  document.getElementById('sWr').textContent = nWr+' zlych';
+}
+
+function updBadge() {
+  var cnt=0; for(var k in wrongSet){ if(wrongSet[k]) cnt++; }
+  var b=document.getElementById('wbdg');
+  if(b){ b.textContent=cnt; b.style.display=cnt?'inline-flex':'none'; }
+}
+
+// ── CONTROLS ──
+function setOrder(o) {
+  order=o;
+  document.getElementById('bSeq').classList.toggle('on', o==='seq');
+  document.getElementById('bShu').classList.toggle('on', o==='shu');
+  buildQ(); renderCard();
+}
+function setMode(m) {
+  mode=m;
+  document.getElementById('bAll').classList.toggle('on', m==='all');
+  document.getElementById('bWrg').classList.toggle('on', m==='wrg');
+  document.getElementById('bMix').classList.toggle('on', m==='mix');
+  buildQ(); renderCard();
+}
+function setCat(c) { cat=c; buildQ(); renderCard(); }
+
+function doReset() {
+  nOk=0; nWr=0; nAns=0; wrongSet={};
+  updBadge(); save(); buildQ(); renderCard();
+}
+
+// ── SUMMARY ──
+function showSummary() {
+  var pct = nAns>0 ? Math.round(nOk/nAns*100) : 0;
+  var em = pct>=80?'&#127881;':pct>=50?'&#128218;':'&#128170;';
+  var wids=[]; for(var k in wrongSet){ if(wrongSet[k]) wids.push(parseInt(k)); }
+  wids.sort(function(a,b){return a-b;});
+  var whtml='';
+  for(var i=0;i<wids.length;i++){
+    var q=null;
+    for(var j=0;j<RAW_QUESTIONS.length;j++){ if(RAW_QUESTIONS[j].id===wids[i]){q=RAW_QUESTIONS[j];break;} }
+    if(q) whtml+='<div>#'+q.id+' '+q.q.substring(0,65)+(q.q.length>65?'...':'')+'</div>';
+  }
+  var html='<div class="sumbox">'
+    +'<h2>'+em+' Vysledky</h2>'
+    +'<p style="color:var(--mu);font-size:.86rem">Skore: <strong style="color:var(--tx)">'+pct+'%</strong></p>'
+    +'<div class="sstats">'
+    +'<div class="ss g"><span class="v">'+nOk+'</span><span class="l">Spravnych</span></div>'
+    +'<div class="ss r"><span class="v">'+nWr+'</span><span class="l">Zlych</span></div>'
+    +'<div class="ss"><span class="v">'+nAns+'</span><span class="l">Zodpov.</span></div>'
+    +'</div>';
+  if (wids.length) {
+    html+='<p style="font-size:.78rem;color:var(--mu);font-weight:600;text-align:left;margin-bottom:5px">Zle otazky ('+wids.length+'):</p>'
+      +'<div class="wlist">'+whtml+'</div>'
+      +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
+      +'<button id="sumWrg" class="btn red">Opakovat len zle</button>'
+      +'<button id="sumMix" class="btn">Primiesar zle</button>'
+      +'</div>';
+  } else {
+    html+='<p style="color:var(--gn);font-weight:600;margin-top:10px">Vsetky spravne! &#127775;</p>';
+  }
+  html+='<button id="sumReset" class="btn ghost" style="margin-top:12px">&#8635; Zacat odznova</button></div>';
+  document.getElementById('card').innerHTML=html;
+  document.getElementById('nav').innerHTML='';
+  document.getElementById('progf').style.width='100%';
+  var sw=document.getElementById('sumWrg'),sm=document.getElementById('sumMix'),sr=document.getElementById('sumReset');
+  if(sw) sw.addEventListener('click', function(){ setMode('wrg'); });
+  if(sm) sm.addEventListener('click', function(){ setMode('mix'); });
+  if(sr) sr.addEventListener('click', doReset);
+}
+
+</script>
+</body>
+</html>
